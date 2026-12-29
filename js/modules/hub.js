@@ -21,6 +21,7 @@ window.ShriHub = (function () {
       slide: ['SLIDE', 'badge-warning'],
       note: ['MD', 'badge'],
       json: ['JSON', 'badge-info'],
+      svg: ['SVG', 'badge-success'],
     };
     const [label, cls] = map[type] || [String(type || 'FILE').toUpperCase(), 'badge'];
     return `<span class="badge ${cls}">${ShriUI.esc(label)}</span>`;
@@ -242,6 +243,7 @@ window.ShriHub = (function () {
         else if (f.type === 'sheet') { ShriApp.navigate('sheet'); ShriSheet.loadRecord(f); }
         else if (f.type === 'slide') { ShriApp.navigate('slide'); ShriSlides.loadRecord(f); }
         else if (f.type === 'note' || f.type === 'json') { ShriApp.navigate('notes'); ShriNotes.loadRecord(f); }
+        else if (f.type === 'svg') { ShriApp.navigate('svg'); ShriSvgStudio.loadRecord(f); }
       });
     });
 
@@ -306,12 +308,17 @@ window.ShriHub = (function () {
       await ShriSlides.openFile(first);
       return;
     }
+    if (ext === 'svg' || mime === 'image/svg+xml') {
+      ShriApp.navigate('svg');
+      await ShriSvgStudio.openFile(first);
+      return;
+    }
     if (['md', 'markdown', 'txt', 'json', 'xml'].includes(ext)) {
       ShriApp.navigate('notes');
       await ShriNotes.openFile(first);
       return;
     }
-    if (['epub', 'pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'bmp'].includes(ext) || mime.startsWith('image/') || mime === 'application/pdf') {
+    if (['epub', 'pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'].includes(ext) || mime.startsWith('image/') || mime === 'application/pdf') {
       ShriApp.navigate('reader');
       await ShriReader.openFile(first);
       return;

@@ -1303,3 +1303,33 @@ tr:last-child td { border-bottom: none; }
     margin-bottom: 10mm;
   }
 }
+
+/* SVG Studio 3-Mode Responsive Layout */
+.svg-studio-layout {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.svg-studio-layout.mode-split {
+  grid-template-columns: 1fr 1fr;
+}
+.svg-studio-layout.mode-preview,
+.svg-studio-layout.mode-code {
+  grid-template-columns: 1fr;
+}
+.svg-preview-pane {
+  min-height: 420px;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-color, #cbd5e1);
+  border-radius: 12px;
+  padding: 1rem;
+}
+@media (max-width: 767px) {
+  .svg-studio-layout.mode-split {
+    grid-template-columns: 1fr;
+  }
+}

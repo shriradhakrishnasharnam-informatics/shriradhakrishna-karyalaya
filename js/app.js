@@ -18,6 +18,7 @@ window.ShriApp = (function () {
     sheet: () => ShriSheet.render(),
     slide: () => ShriSlides.render(),
     notes: () => ShriNotes.render(),
+    svg: () => ShriSvgStudio.render(),
     reader: () => ShriReader.render(),
     media: () => ShriMedia.render(),
     archive: () => ShriArchive.render(),

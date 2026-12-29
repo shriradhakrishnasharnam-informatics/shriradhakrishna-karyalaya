@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-karyalaya-v1.2.0-20261229';
+const CACHE_NAME = 'shriradhakrishna-karyalaya-v2.0.0-20261229';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,11 +25,13 @@ const APP_SHELL = [
   './js/core/pdf.js',
   './js/core/qr.js',
   './js/core/ooxml.js',
+  './js/workers/json-worker.js',
   './js/modules/hub.js',
   './js/modules/doc-studio.js',
   './js/modules/sheet.js',
   './js/modules/slides.js',
   './js/modules/notes.js',
+  './js/modules/svg-studio.js',
   './js/modules/reader.js',
   './js/modules/media.js',
   './js/modules/archive.js',
