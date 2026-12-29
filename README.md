@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/icons/shriradhakrishna-karyalaya-logo.svg" width="144" height="144" alt="Shriradhakrishna Karyalaya" />
+</p>
+
 <!-- Header Banner -->
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,50:D84315,100:880E4F&height=180&section=header&text=Shri%20Karyalaya&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=Offline-First%20Open-Source%20Office%20Suite%20%7C%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A4%83&descAlignY=64&descSize=16&animation=fadeIn" width="100%" alt="Shriradhakrishna Karyalaya Banner" />
@@ -119,7 +123,7 @@ Then open `http://localhost:8000` in your browser.
 ---
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/shriradhakrishnasharnam-informatics/.github/main/assets/shriradhakrishnasharnam-informatics-logo.svg" width="72" alt="Shriradhakrishnasharnam Informatics" />
+  <img src="./assets/org/shriradhakrishnasharnam-informatics-logo.svg" width="56" height="56" alt="Shriradhakrishnasharnam Informatics" />
   <p><strong>An Initiative of Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem</strong><br/>
   <span>श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम • श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः</span><br/>
   <strong>Jai Shriradhakrishna • जय श्रीराधाकृष्णः</strong></p>

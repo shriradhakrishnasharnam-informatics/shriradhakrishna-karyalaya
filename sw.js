@@ -6,12 +6,17 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-karyalaya-v1.0.2-orglogo';
+const CACHE_NAME = 'shriradhakrishna-karyalaya-v1.1.0-portalicons';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './favicon.svg',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/shriradhakrishna-karyalaya-logo.svg',
+  './assets/icons/shriradhakrishna-karyalaya-icon.svg',
   './css/styles.css',
   './js/core/ui.js',
   './js/core/i18n.js',
