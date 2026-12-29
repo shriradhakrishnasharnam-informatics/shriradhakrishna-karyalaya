@@ -1,6 +1,6 @@
 # Shriradhakrishnasharnam Informatics — Legal, Trademark, and Licensing Notice
 
-**Copyright (c) 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics.**  
+**Copyright (c) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics.**  
 All rights reserved.
 
 ---
@@ -26,7 +26,7 @@ Organizations, institutions, or individuals wishing to use, embed, white-label, 
 
 Pursuant to **Section 7(e)** of the GNU Affero General Public License v3.0, this license grants rights solely to the source code and declines to grant any rights under trademark law for the trade names, trademarks, service marks, or visual brand assets of Shriradhakrishnasharnam Informatics.
 
-The following names, titles, and assets remain the exclusive property of **B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics**:
+The following names, titles, and assets remain the exclusive property of **B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics**:
 
 * **"Shriradhakrishnasharnam Informatics"** and its trilingual initiative taglines
 * All **"Shri"** ecosystem product names:
