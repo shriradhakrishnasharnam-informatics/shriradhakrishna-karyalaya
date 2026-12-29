@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -11,7 +11,7 @@ window.ShriI18n = (function () {
 
   const STRINGS = {
     en: {
-      appName: 'Shri Karyalaya',
+      appName: 'Shriradhakrishna Karyalaya',
       appTagline: 'Offline-First Office Suite & Utility Workstation',
       footerOrg: 'A Shriradhakrishnasharnam Informatics Initiative',
       footerSource: 'Source Code (GNU AGPLv3)',
@@ -100,7 +100,7 @@ window.ShriI18n = (function () {
       },
 
       hub: {
-        welcome: 'Welcome to Shri Karyalaya',
+        welcome: 'Welcome to Shriradhakrishna Karyalaya',
         subtitle: 'Open, edit, convert, read, play, and organize every office file 100% offline on your device.',
         quickCreate: 'Quick Create',
         newDoc: 'New Document',
@@ -339,7 +339,7 @@ window.ShriI18n = (function () {
     },
 
     hi: {
-      appName: 'श्री कार्यालय',
+      appName: 'श्रीराधाकृष्ण कार्यालय',
       appTagline: 'ऑफ़लाइन-प्रथम कार्यालय सुइट एवं उपयोगिता कार्यस्थल',
       footerOrg: 'श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम',
       footerSource: 'स्रोत कोड (GNU AGPLv3)',
@@ -428,7 +428,7 @@ window.ShriI18n = (function () {
       },
 
       hub: {
-        welcome: 'श्री कार्यालय में स्वागत है',
+        welcome: 'श्रीराधाकृष्ण कार्यालय में स्वागत है',
         subtitle: 'सभी कार्यालय फ़ाइलें १००% ऑफ़लाइन अपने उपकरण पर खोलें, संपादित करें, बदलें, पढ़ें और चलाएँ।',
         quickCreate: 'त्वरित निर्माण',
         newDoc: 'नया दस्तावेज़',
@@ -667,7 +667,7 @@ window.ShriI18n = (function () {
     },
 
     sa: {
-      appName: 'श्री कार्यालयः',
+      appName: 'श्रीराधाकृष्ण कार्यालयः',
       appTagline: 'ऑफ़लाइन-प्रथमं कार्यालय-संस्थानं तथा उपयोगिता-कार्यस्थलम्',
       footerOrg: 'श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः',
       footerSource: 'स्रोत-सङ्केतः (GNU AGPLv3)',
@@ -756,7 +756,7 @@ window.ShriI18n = (function () {
       },
 
       hub: {
-        welcome: 'श्री कार्यालये स्वागतम्',
+        welcome: 'श्रीराधाकृष्ण कार्यालये स्वागतम्',
         subtitle: 'सर्वाः कार्यालय-सञ्चिकाः १००% ऑफ़लाइन स्वयन्त्रे उद्घाटयतु, सम्पादयतु, परिवर्तयतु, पठतु च।',
         quickCreate: 'त्वरित-निर्माणम्',
         newDoc: 'नवीनं लेख्यम्',

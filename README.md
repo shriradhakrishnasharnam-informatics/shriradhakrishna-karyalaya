@@ -1,16 +1,12 @@
-<p align="center">
-  <img src="assets/icons/shriradhakrishnasharnam-informatics-logo.svg" width="180" alt="Shriradhakrishnasharnam Informatics" />
-</p>
-
 <!-- Header Banner -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,50:D84315,100:880E4F&height=180&section=header&text=Shri%20Karyalaya&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=Offline-First%20Open-Source%20Office%20Suite%20%7C%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A4%83&descAlignY=64&descSize=16&animation=fadeIn" width="100%" alt="Shri Karyalaya Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B45309,50:D84315,100:880E4F&height=180&section=header&text=Shri%20Karyalaya&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=Offline-First%20Open-Source%20Office%20Suite%20%7C%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A4%83&descAlignY=64&descSize=16&animation=fadeIn" width="100%" alt="Shriradhakrishna Karyalaya Banner" />
 </div>
 
 <br/>
 
 <div align="center">
-  <a href="https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/">
+  <a href="https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/">
     <img src="https://img.shields.io/badge/Live_Application-GitHub_Pages-B45309?style=for-the-badge" alt="Live Application" />
   </a>
   <a href="./LICENSE">
@@ -30,12 +26,12 @@
 
 ## Executive Overview
 
-**Shri Karyalaya** (**श्री कार्यालय | श्री कार्यालयः**) is an open-source, ad-free, 100% offline-first Progressive Web App (PWA) engineered as an all-in-one office suite, universal file reader, media player, archive manager, and document utility workstation for Smartphone, Tablet, Chromebook, Googlebook, Laptop, Desktop & Cloud.
+**Shriradhakrishna Karyalaya** (**श्रीराधाकृष्ण कार्यालय | श्रीराधाकृष्ण कार्यालयः**) is an open-source, ad-free, 100% offline-first Progressive Web App (PWA) engineered as an all-in-one office suite, universal file reader, media player, archive manager, and document utility workstation for Smartphone, Tablet, Chromebook, Googlebook, Laptop, Desktop & Cloud.
 
 Built for academic, administrative, and everyday productivity across India, every single operation — parsing, editing, calculating, converting, playing media, and encrypting files — runs directly in your browser with zero cloud uploads, zero telemetry, zero ads, and zero login walls.
 
-* **Live Application:** [https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/](https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/)
-* **Source Code (GNU AGPLv3):** [https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya](https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya)
+* **Live Application:** [https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/)
+* **Source Code (GNU AGPLv3):** [https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya)
 
 ---
 
@@ -62,9 +58,9 @@ Every visible label, menu item, toolbar tooltip, tab, dialog, status message, em
 
 | Language | Localized Application Name |
 | :--- | :--- |
-| **हिन्दी (Hindi)** | श्री कार्यालय |
-| **English** | Shri Karyalaya |
-| **संस्कृतम् (Classical Sanskrit)** | श्री कार्यालयः |
+| **हिन्दी (Hindi)** | श्रीराधाकृष्ण कार्यालय |
+| **English** | Shriradhakrishna Karyalaya |
+| **संस्कृतम् (Classical Sanskrit)** | श्रीराधाकृष्ण कार्यालयः |
 
 ---
 
@@ -88,11 +84,11 @@ Every visible label, menu item, toolbar tooltip, tab, dialog, status message, em
 
 ## Local Deployment
 
-Shri Karyalaya is a pure static PWA requiring no backend server or build pipeline.
+Shriradhakrishna Karyalaya is a pure static PWA requiring no backend server or build pipeline.
 
 ```bash
-git clone https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya.git
-cd shri-karyalaya
+git clone https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya.git
+cd shriradhakrishna-karyalaya
 python3 -m http.server 8000
 ```
 
@@ -115,7 +111,16 @@ Then open `http://localhost:8000` in your browser.
     श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः
   </p>
   <p>
-    <a href="https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya">Source Code (GNU AGPLv3)</a> ·
+    <a href="https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya">Source Code (GNU AGPLv3)</a> ·
     <a href="https://shriradhakrishnasharnam-informatics.github.io/">Official Portal</a>
   </p>
+</div>
+
+---
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/shriradhakrishnasharnam-informatics/.github/main/assets/shriradhakrishnasharnam-informatics-logo.svg" width="72" alt="Shriradhakrishnasharnam Informatics" />
+  <p><strong>An Initiative of Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem</strong><br/>
+  <span>श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम • श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः</span><br/>
+  <strong>Jai Shriradhakrishna • जय श्रीराधाकृष्णः</strong></p>
 </div>

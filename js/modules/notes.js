@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -16,7 +16,7 @@ window.ShriNotes = (function () {
   let currentId = null;
   let noteName = 'Quick Notes';
   let noteTags = 'office, checklist';
-  let mdText = `# श्री कार्यालय — Notes & Checklist
+  let mdText = `# श्रीराधाकृष्ण कार्यालय — Notes & Checklist
 
 Welcome to the offline **Markdown Studio**!
 
@@ -33,7 +33,7 @@ Welcome to the offline **Markdown Studio**!
 `;
 
   let jsonText = JSON.stringify({
-    app: 'Shri Karyalaya',
+    app: 'Shriradhakrishna Karyalaya',
     org: 'Shriradhakrishnasharnam Informatics',
     license: 'GNU AGPLv3',
     offlineFirst: true,

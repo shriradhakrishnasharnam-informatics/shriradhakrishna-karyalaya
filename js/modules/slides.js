@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -12,19 +12,19 @@ window.ShriSlides = (function () {
   const t = (k) => ShriI18n.t(k);
   let containerEl = null;
   let currentId = null;
-  let deckName = 'Shri Karyalaya Deck';
+  let deckName = 'Shriradhakrishna Karyalaya Deck';
   let theme = 'saffron';
   let activeIdx = 0;
   let slides = [
     {
       id: 'sl_1',
       layout: 'title',
-      title: 'श्री कार्यालयः — Shri Karyalaya',
+      title: 'श्रीराधाकृष्ण कार्यालयः — Shriradhakrishna Karyalaya',
       subtitle: '100% Offline-First Open-Source Office Suite\nA Shriradhakrishnasharnam Informatics Initiative',
       body: '',
       bodyRight: '',
       image: '',
-      notes: 'Welcome slide introducing Shri Karyalaya.',
+      notes: 'Welcome slide introducing Shriradhakrishna Karyalaya.',
     },
     {
       id: 'sl_2',

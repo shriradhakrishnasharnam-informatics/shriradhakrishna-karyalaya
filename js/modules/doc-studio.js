@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -15,7 +15,7 @@ window.ShriDocStudio = (function () {
   let docName = 'Untitled Document';
   let pageView = true;
   let findVisible = false;
-  let editorHtml = '<h1>श्री कार्यालय — Document Studio</h1><p>Start typing in Hindi (हिन्दी), English, or Classical Sanskrit (संस्कृतम्). Everything is stored 100% locally in your browser.</p>';
+  let editorHtml = '<h1>श्रीराधाकृष्ण कार्यालय — Document Studio</h1><p>Start typing in Hindi (हिन्दी), English, or Classical Sanskrit (संस्कृतम्). Everything is stored 100% locally in your browser.</p>';
 
   const TEMPLATES = {
     academic: () => `

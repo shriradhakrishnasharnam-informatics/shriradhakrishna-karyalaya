@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -205,7 +205,7 @@ window.ShriHub = (function () {
 
     document.getElementById('hub-export-ws').addEventListener('click', async () => {
       const data = await ShriDB.exportWorkspace();
-      ShriUI.downloadText(JSON.stringify(data, null, 2), `shri-karyalaya-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      ShriUI.downloadText(JSON.stringify(data, null, 2), `shriradhakrishna-karyalaya-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
       ShriUI.toast(t('msg.workspaceExported'), 'success');
     });
 

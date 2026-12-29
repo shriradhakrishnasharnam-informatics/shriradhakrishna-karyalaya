@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -14,7 +14,7 @@ window.ShriLipiPdf = (function () {
   let containerEl = null;
   let activeTab = 'lipi'; // lipi | pdf
   let mode = 'uni-to-kruti';
-  let inputText = 'श्री कार्यालय में आपका हार्दिक स्वागत है। विद्या ददाति विनयम्॥';
+  let inputText = 'श्रीराधाकृष्ण कार्यालय में आपका हार्दिक स्वागत है। विद्या ददाति विनयम्॥';
   let outputText = '';
 
   // Kruti Dev 010 -> Unicode ordered replacement map

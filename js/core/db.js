@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -156,7 +156,7 @@ window.ShriDB = (function () {
       tx('meta', 'readonly', (s) => s.getAll()),
     ]);
     return {
-      app: 'Shri Karyalaya',
+      app: 'Shriradhakrishna Karyalaya',
       dbName: DB_NAME,
       schemaVersion: DB_VERSION,
       exportedAt: new Date().toISOString(),
@@ -173,7 +173,7 @@ window.ShriDB = (function () {
 
   async function importWorkspace(archive, merge = true) {
     if (!archive || !Array.isArray(archive.files)) {
-      throw new Error('Invalid Shri Karyalaya workspace JSON archive');
+      throw new Error('Invalid Shriradhakrishna Karyalaya workspace JSON archive');
     }
     if (!merge) {
       await Promise.all([

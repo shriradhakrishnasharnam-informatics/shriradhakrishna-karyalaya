@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -217,7 +217,7 @@ window.ShriOOXML = (function () {
     zip.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <dc:title>${xmlEsc(title)}</dc:title>
-  <dc:creator>Shri Karyalaya</dc:creator>
+  <dc:creator>Shriradhakrishna Karyalaya</dc:creator>
 </cp:coreProperties>`);
     zip.file('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -329,7 +329,7 @@ window.ShriOOXML = (function () {
 </manifest:manifest>`);
     zip.file('meta.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2">
-  <office:meta><dc:title>${xmlEsc(title)}</dc:title><dc:creator>Shri Karyalaya</dc:creator></office:meta>
+  <office:meta><dc:title>${xmlEsc(title)}</dc:title><dc:creator>Shriradhakrishna Karyalaya</dc:creator></office:meta>
 </office:document-meta>`);
     zip.file('content.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" office:version="1.2">
@@ -537,7 +537,7 @@ window.ShriOOXML = (function () {
       dark: { bg: '18181B', title: 'FFD54F', body: 'F4F4F5', accent: 'FF8F00' },
     };
     const pal = palettes[theme] || palettes.saffron;
-    const list = (slides && slides.length) ? slides : [{ title: 'Shri Karyalaya', body: '' }];
+    const list = (slides && slides.length) ? slides : [{ title: 'Shriradhakrishna Karyalaya', body: '' }];
     const zip = ShriZip.create();
 
     const slideOverrides = list.map((_, i) =>

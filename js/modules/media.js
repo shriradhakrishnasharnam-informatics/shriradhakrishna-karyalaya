@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -155,7 +155,7 @@ window.ShriMedia = (function () {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: tracks[activeIdx].name,
-          artist: 'Shri Karyalaya',
+          artist: 'Shriradhakrishna Karyalaya',
         });
         navigator.mediaSession.setActionHandler('play', () => mediaEl.play());
         navigator.mediaSession.setActionHandler('pause', () => mediaEl.pause());

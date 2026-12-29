@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -25,10 +25,10 @@ window.ShriUtils = (function () {
   let unitFrom = 'm';
   let unitTo = 'ft';
 
-  let diffLeft = 'Shri Karyalaya v1.0\nOffline-first office suite\nLicense: GNU AGPLv3';
-  let diffRight = 'Shri Karyalaya v1.0\n100% Offline-first office suite\nZero telemetry & ads\nLicense: GNU AGPLv3';
+  let diffLeft = 'Shriradhakrishna Karyalaya v1.0\nOffline-first office suite\nLicense: GNU AGPLv3';
+  let diffRight = 'Shriradhakrishna Karyalaya v1.0\n100% Offline-first office suite\nZero telemetry & ads\nLicense: GNU AGPLv3';
 
-  let qrText = 'https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/';
+  let qrText = 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/';
   let qrSvg = '';
 
   const UNIT_FACTORS = {
