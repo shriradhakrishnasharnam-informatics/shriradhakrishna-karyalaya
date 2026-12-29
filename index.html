@@ -13,7 +13,7 @@
   <title>Shriradhakrishna Karyalaya — श्रीराधाकृष्ण कार्यालयः</title>
   <meta name="description" content="100% offline-first all-in-one office suite, universal file reader, media player, archive manager, and Devanagari document utility PWA. GNU AGPLv3." />
   <meta name="theme-color" content="#D84315" />
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/shriradhakrishna-karyalaya-icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/shriradhakrishna-karyalaya-icon.svg?v=20261229" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,7 +28,7 @@
       <div class="topbar-left">
         <button type="button" id="mobile-menu-btn" class="btn-icon mobile-menu-btn" data-i18n-title="menu" aria-label="Menu">☰</button>
         <div class="brand" id="brand-home" role="button" tabindex="0">
-          <img src="./favicon.svg" alt="श्री" />
+          <img src="./assets/icons/shriradhakrishna-karyalaya-icon.svg?v=20261229" alt="Shriradhakrishna Karyalaya" />
           <div class="brand-text">
             <span class="brand-title" data-i18n="appName">Shriradhakrishna Karyalaya</span>
             <span class="brand-date" id="topbar-date"></span>
@@ -127,5 +127,25 @@
 
   <!-- App Bootstrap -->
   <script src="./js/app.js"></script>
+
+<script>
+  (function () {
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    var hadCtrl = Boolean(navigator.serviceWorker.controller);
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadCtrl && !reloaded) {
+        reloaded = true;
+        location.reload();
+      }
+    });
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .then(function (reg) {
+        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        reg.update().catch(function () {});
+      })
+      .catch(function () {});
+  })();
+</script>
 </body>
 </html>
