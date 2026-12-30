@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-karyalaya-v2.1.0-20261230';
+const CACHE_NAME = 'shriradhakrishna-karyalaya-v2.1.0-20261230-c20261230';
 const APP_SHELL = [
   './',
   './index.html',
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (event) => {
   // Cache-first for app shell (same origin)
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((resp) => {
           if (resp && resp.status === 200) {
@@ -82,7 +82,7 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
-        const cached = await cache.match(req);
+        const cached = await cache.match(req, { ignoreSearch: true });
         const net = fetch(req).then((resp) => {
           if (resp && resp.status === 200) cache.put(req, resp.clone());
           return resp;
