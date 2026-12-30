@@ -70,7 +70,7 @@ Every visible label, menu item, toolbar tooltip, tab, dialog, status message, em
 
 ## Architecture and Privacy
 
-* **100% Client-Side Execution:** All ZIP packaging (`ShriZip`), OOXML/ODF/EPUB parsing & export, spreadsheet formulas, PDF processing (`ShriPdf`), QR generation (`ShriQR`), script conversion, media playback, and AES-256-GCM encryption execute locally in your browser with zero external backend dependencies.
+* **100% Client-Side Execution:** All ZIP packaging (`ShriZip`), OOXML/ODF/EPUB parsing & export, spreadsheet formulas, PDF processing (`ShriradhakrishnaPdf`), QR generation (`ShriQR`), script conversion, media playback, and AES-256-GCM encryption execute locally in your browser with zero external backend dependencies.
 * **Local Persistence:** Documents, sheets, decks, notes, EPUB reading positions, recent files, and folders are stored locally in **IndexedDB (`SRK_Karyalaya_DB`)** and preferences in `localStorage`.
 * **Complete Data Ownership:** Single-tap **Export Workspace JSON** and **Import Workspace JSON** provide full offline backup and device migration.
 * **Installable Offline PWA:** Uses relative paths (`./`), `manifest.json`, and a versioned Service Worker (`sw.js`) for reliable subpath hosting and offline execution on GitHub Pages.

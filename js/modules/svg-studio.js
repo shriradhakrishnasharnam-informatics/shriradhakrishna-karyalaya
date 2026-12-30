@@ -119,7 +119,7 @@ window.ShriSvgStudio = (function () {
       </div>
 
       <div class="toolbar" style="flex-wrap:wrap;gap:0.4rem;">
-        <input type="text" id="svg-name-inp" class="input input-inline" value="${ShriUI.esc(fileName)}" style="font-weight:700;min-width:170px;" />
+        <input type="text" id="svg-name-inp" class="input input-inline" value="${ShriradhakrishnaUI.esc(fileName)}" style="font-weight:700;min-width:170px;" />
         <button type="button" class="tool-btn ${viewMode === 'preview' ? 'active' : ''}" data-svg-mode="preview">पूर्वावलोकन</button>
         <button type="button" class="tool-btn ${viewMode === 'code' ? 'active' : ''}" data-svg-mode="code">कोड संपादक</button>
         <button type="button" class="tool-btn ${viewMode === 'split' ? 'active' : ''}" data-svg-mode="split">विभाजित दृश्य</button>
@@ -140,9 +140,9 @@ window.ShriSvgStudio = (function () {
       </div>
 
       <div class="toolbar" style="flex-wrap:wrap;gap:0.4rem;margin-top:0.35rem;">
-        <label style="font-size:0.8rem;">viewBox: <input type="text" id="svg-vb-inp" class="input input-inline" style="width:130px;" value="${ShriUI.esc(info.viewBox || '')}" /></label>
-        <label style="font-size:0.8rem;">W: <input type="text" id="svg-w-inp" class="input input-inline" style="width:68px;" value="${ShriUI.esc(info.width || '')}" /></label>
-        <label style="font-size:0.8rem;">H: <input type="text" id="svg-h-inp" class="input input-inline" style="width:68px;" value="${ShriUI.esc(info.height || '')}" /></label>
+        <label style="font-size:0.8rem;">viewBox: <input type="text" id="svg-vb-inp" class="input input-inline" style="width:130px;" value="${ShriradhakrishnaUI.esc(info.viewBox || '')}" /></label>
+        <label style="font-size:0.8rem;">W: <input type="text" id="svg-w-inp" class="input input-inline" style="width:68px;" value="${ShriradhakrishnaUI.esc(info.width || '')}" /></label>
+        <label style="font-size:0.8rem;">H: <input type="text" id="svg-h-inp" class="input input-inline" style="width:68px;" value="${ShriradhakrishnaUI.esc(info.height || '')}" /></label>
         <button type="button" class="tool-btn" id="svg-apply-attrs">Apply Size</button>
         <div class="tool-sep"></div>
         <span style="font-size:0.8rem;font-weight:600;">Export PNG:</span>
@@ -152,7 +152,7 @@ window.ShriSvgStudio = (function () {
         <button type="button" class="btn btn-sm" data-svg-png="1024">1024px</button>
       </div>
 
-      <div id="svg-status" class="alert ${prev.ok ? '' : 'alert-warning'} mb-1">${ShriUI.esc(xmlStatus)}</div>
+      <div id="svg-status" class="alert ${prev.ok ? '' : 'alert-warning'} mb-1">${ShriradhakrishnaUI.esc(xmlStatus)}</div>
 
       <div class="svg-studio-layout mode-${viewMode}">
         ${viewMode !== 'preview' ? `
@@ -205,13 +205,13 @@ window.ShriSvgStudio = (function () {
       svgText = prettyXml(svgText);
       render();
     });
-    document.getElementById('svg-copy-btn').addEventListener('click', () => ShriUI.copyText(svgText));
+    document.getElementById('svg-copy-btn').addEventListener('click', () => ShriradhakrishnaUI.copyText(svgText));
     document.getElementById('svg-dl-svg').addEventListener('click', () => {
-      const fn = fileName.toLowerCase().endsWith('.svg') ? fileName : `${ShriUI.safeFilename(fileName)}.svg`;
-      ShriUI.downloadText(sanitizeSvgMarkup(svgText), fn, 'image/svg+xml;charset=utf-8');
+      const fn = fileName.toLowerCase().endsWith('.svg') ? fileName : `${ShriradhakrishnaUI.safeFilename(fileName)}.svg`;
+      ShriradhakrishnaUI.downloadText(sanitizeSvgMarkup(svgText), fn, 'image/svg+xml;charset=utf-8');
     });
     document.getElementById('svg-save-btn').addEventListener('click', async () => {
-      const saved = await ShriDB.saveFile({
+      const saved = await ShriradhakrishnaDB.saveFile({
         id: currentId || undefined,
         name: fileName.trim() || 'vector.svg',
         type: 'svg',
@@ -220,7 +220,7 @@ window.ShriSvgStudio = (function () {
         size: new TextEncoder().encode(svgText).length,
       });
       currentId = saved.id;
-      ShriUI.toast('SVG saved to workspace', 'success');
+      ShriradhakrishnaUI.toast('SVG saved to workspace', 'success');
     });
     document.getElementById('svg-apply-attrs').addEventListener('click', () => {
       const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
@@ -256,14 +256,14 @@ window.ShriSvgStudio = (function () {
         if (!blob) return;
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `${ShriUI.safeFilename(fileName.replace(/\.svg$/i, ''))}-${size}x${size}.png`;
+        a.download = `${ShriradhakrishnaUI.safeFilename(fileName.replace(/\.svg$/i, ''))}-${size}x${size}.png`;
         a.click();
-        ShriUI.toast(`Exported PNG ${size}×${size}`, 'success');
+        ShriradhakrishnaUI.toast(`Exported PNG ${size}×${size}`, 'success');
       }, 'image/png');
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      ShriUI.toast('PNG export failed — check SVG XML syntax', 'error');
+      ShriradhakrishnaUI.toast('PNG export failed — check SVG XML syntax', 'error');
     };
     img.src = url;
   }
@@ -277,7 +277,7 @@ window.ShriSvgStudio = (function () {
   }
 
   async function openFile(file) {
-    const text = await ShriUI.readFileAsText(file);
+    const text = await ShriradhakrishnaUI.readFileAsText(file);
     currentId = null;
     fileName = file.name || 'vector.svg';
     svgText = text;

@@ -70,7 +70,7 @@ window.ShriOOXML = (function () {
         let text = '';
         for (const ch of r.childNodes) {
           const ln = ch.localName;
-          if (ln === 't') text += ShriUI.esc(ch.textContent || '');
+          if (ln === 't') text += ShriradhakrishnaUI.esc(ch.textContent || '');
           else if (ln === 'tab') text += '&nbsp;&nbsp;&nbsp;&nbsp;';
           else if (ln === 'br') text += '<br/>';
         }
@@ -254,20 +254,20 @@ window.ShriOOXML = (function () {
         const ln = ch.localName;
         if (ln === 'h') {
           const lvl = Math.min(4, Math.max(1, parseInt(ch.getAttribute('text:outline-level') || '1', 10)));
-          out.push(`<h${lvl}>${ShriUI.esc(ch.textContent)}</h${lvl}>`);
+          out.push(`<h${lvl}>${ShriradhakrishnaUI.esc(ch.textContent)}</h${lvl}>`);
         } else if (ln === 'p') {
           const t = ch.textContent.trim();
-          if (t) out.push(`<p>${ShriUI.esc(t)}</p>`);
+          if (t) out.push(`<p>${ShriradhakrishnaUI.esc(t)}</p>`);
         } else if (ln === 'list') {
           const items = Array.from(ch.getElementsByTagNameNS('*', 'list-item')).map(
-            (li) => `<li>${ShriUI.esc(li.textContent.trim())}</li>`
+            (li) => `<li>${ShriradhakrishnaUI.esc(li.textContent.trim())}</li>`
           ).join('');
           if (items) out.push(`<ul>${items}</ul>`);
         } else if (ln === 'table') {
           let tbl = '<table><tbody>';
           Array.from(ch.getElementsByTagNameNS('*', 'table-row')).forEach((tr) => {
             tbl += '<tr>' + Array.from(tr.getElementsByTagNameNS('*', 'table-cell')).map(
-              (tc) => `<td>${ShriUI.esc(tc.textContent.trim())}</td>`
+              (tc) => `<td>${ShriradhakrishnaUI.esc(tc.textContent.trim())}</td>`
             ).join('') + '</tr>';
           });
           tbl += '</tbody></table>';
@@ -518,7 +518,7 @@ window.ShriOOXML = (function () {
       const title = texts[0] || `Slide ${slides.length + 1}`;
       const body = texts.slice(1).join('\n');
       slides.push({
-        id: ShriUI.uid('sl'),
+        id: ShriradhakrishnaUI.uid('sl'),
         layout: slides.length === 0 ? 'title' : 'bullets',
         title,
         subtitle: slides.length === 0 ? body : '',
@@ -644,7 +644,7 @@ window.ShriOOXML = (function () {
         id: spineIds[i] || `ch_${i}`,
         title: chTitle,
         path: fullPath,
-        html: ShriUI.sanitizeHtml(parsed.body ? parsed.body.innerHTML : raw),
+        html: ShriradhakrishnaUI.sanitizeHtml(parsed.body ? parsed.body.innerHTML : raw),
       });
     }
 

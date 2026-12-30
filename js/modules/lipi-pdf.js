@@ -10,7 +10,7 @@
 window.ShriLipiPdf = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   let containerEl = null;
   let activeTab = 'lipi'; // lipi | pdf
   let mode = 'uni-to-kruti';
@@ -176,68 +176,68 @@ window.ShriLipiPdf = (function () {
 
     containerEl.innerHTML = `
       <div class="module-header">
-        <h1>${ShriUI.esc(t('lipi.title'))}</h1>
+        <h1>${ShriradhakrishnaUI.esc(t('lipi.title'))}</h1>
       </div>
 
       <div class="tabs">
-        <button type="button" class="tab-btn ${activeTab === 'lipi' ? 'active' : ''}" data-lp-tab="lipi">${ShriUI.esc(t('lipi.tabLipi'))}</button>
-        <button type="button" class="tab-btn ${activeTab === 'pdf' ? 'active' : ''}" data-lp-tab="pdf">${ShriUI.esc(t('lipi.tabPdf'))}</button>
+        <button type="button" class="tab-btn ${activeTab === 'lipi' ? 'active' : ''}" data-lp-tab="lipi">${ShriradhakrishnaUI.esc(t('lipi.tabLipi'))}</button>
+        <button type="button" class="tab-btn ${activeTab === 'pdf' ? 'active' : ''}" data-lp-tab="pdf">${ShriradhakrishnaUI.esc(t('lipi.tabPdf'))}</button>
       </div>
 
       ${activeTab === 'lipi' ? `
         <div class="card">
           <div class="toolbar">
-            <label class="muted">${ShriUI.esc(t('lipi.modeLabel'))}:</label>
+            <label class="muted">${ShriradhakrishnaUI.esc(t('lipi.modeLabel'))}:</label>
             <select id="lp-mode-sel" class="select select-inline">
-              <option value="uni-to-kruti" ${mode === 'uni-to-kruti' ? 'selected' : ''}>${ShriUI.esc(t('lipi.uniToKruti'))}</option>
-              <option value="kruti-to-uni" ${mode === 'kruti-to-uni' ? 'selected' : ''}>${ShriUI.esc(t('lipi.krutiToUni'))}</option>
-              <option value="uni-to-chanakya" ${mode === 'uni-to-chanakya' ? 'selected' : ''}>${ShriUI.esc(t('lipi.uniToChanakya'))}</option>
-              <option value="chanakya-to-uni" ${mode === 'chanakya-to-uni' ? 'selected' : ''}>${ShriUI.esc(t('lipi.chanakyaToUni'))}</option>
+              <option value="uni-to-kruti" ${mode === 'uni-to-kruti' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('lipi.uniToKruti'))}</option>
+              <option value="kruti-to-uni" ${mode === 'kruti-to-uni' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('lipi.krutiToUni'))}</option>
+              <option value="uni-to-chanakya" ${mode === 'uni-to-chanakya' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('lipi.uniToChanakya'))}</option>
+              <option value="chanakya-to-uni" ${mode === 'chanakya-to-uni' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('lipi.chanakyaToUni'))}</option>
             </select>
             <div class="tool-sep"></div>
-            <button type="button" class="btn btn-sm" id="lp-swap">⇄ ${ShriUI.esc(t('common.swap'))}</button>
-            <button type="button" class="btn btn-sm" id="lp-clean">${ShriUI.esc(t('lipi.cleanText'))}</button>
-            <button type="button" class="btn btn-primary btn-sm" id="lp-copy">${ShriUI.esc(t('common.copy'))}</button>
-            <button type="button" class="btn btn-sm" id="lp-clear">${ShriUI.esc(t('common.clear'))}</button>
+            <button type="button" class="btn btn-sm" id="lp-swap">⇄ ${ShriradhakrishnaUI.esc(t('common.swap'))}</button>
+            <button type="button" class="btn btn-sm" id="lp-clean">${ShriradhakrishnaUI.esc(t('lipi.cleanText'))}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="lp-copy">${ShriradhakrishnaUI.esc(t('common.copy'))}</button>
+            <button type="button" class="btn btn-sm" id="lp-clear">${ShriradhakrishnaUI.esc(t('common.clear'))}</button>
           </div>
           <div class="grid-2">
             <div>
-              <textarea id="lp-input" class="textarea" rows="10" placeholder="${ShriUI.esc(t('lipi.inputPlaceholder'))}">${ShriUI.esc(inputText)}</textarea>
+              <textarea id="lp-input" class="textarea" rows="10" placeholder="${ShriradhakrishnaUI.esc(t('lipi.inputPlaceholder'))}">${ShriradhakrishnaUI.esc(inputText)}</textarea>
             </div>
             <div>
-              <textarea id="lp-output" class="textarea" rows="10" readonly placeholder="${ShriUI.esc(t('lipi.outputPlaceholder'))}">${ShriUI.esc(outputText)}</textarea>
+              <textarea id="lp-output" class="textarea" rows="10" readonly placeholder="${ShriradhakrishnaUI.esc(t('lipi.outputPlaceholder'))}">${ShriradhakrishnaUI.esc(outputText)}</textarea>
             </div>
           </div>
         </div>
       ` : `
         <div class="grid-3">
           <div class="card">
-            <h3 style="font-size:1.02rem;">1. ${ShriUI.esc(t('lipi.pdfMerge'))}</h3>
+            <h3 style="font-size:1.02rem;">1. ${ShriradhakrishnaUI.esc(t('lipi.pdfMerge'))}</h3>
             <p class="muted">Combine 2 or more PDF documents in order, 100% offline.</p>
             <input type="file" id="pdf-merge-inp" class="input mb-1" accept=".pdf,application/pdf" multiple />
-            <button type="button" class="btn btn-primary btn-sm" id="pdf-merge-btn">${ShriUI.esc(t('lipi.pdfMergeBtn'))}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="pdf-merge-btn">${ShriradhakrishnaUI.esc(t('lipi.pdfMergeBtn'))}</button>
           </div>
 
           <div class="card">
-            <h3 style="font-size:1.02rem;">2. ${ShriUI.esc(t('lipi.pdfSplit'))}</h3>
+            <h3 style="font-size:1.02rem;">2. ${ShriradhakrishnaUI.esc(t('lipi.pdfSplit'))}</h3>
             <input type="file" id="pdf-split-inp" class="input mb-1" accept=".pdf,application/pdf" />
-            <label class="field-label">${ShriUI.esc(t('lipi.pdfRangeLabel'))}</label>
+            <label class="field-label">${ShriradhakrishnaUI.esc(t('lipi.pdfRangeLabel'))}</label>
             <input type="text" id="pdf-range-inp" class="input mb-1" value="all" placeholder="1-3, 5" />
-            <label class="field-label">${ShriUI.esc(t('lipi.pdfRotateLabel'))}</label>
+            <label class="field-label">${ShriradhakrishnaUI.esc(t('lipi.pdfRotateLabel'))}</label>
             <select id="pdf-rot-sel" class="select mb-1">
               <option value="0">0°</option>
               <option value="90">90° CW</option>
               <option value="180">180°</option>
               <option value="270">270° CCW</option>
             </select>
-            <button type="button" class="btn btn-primary btn-sm" id="pdf-split-btn">${ShriUI.esc(t('lipi.pdfExtractBtn'))}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="pdf-split-btn">${ShriradhakrishnaUI.esc(t('lipi.pdfExtractBtn'))}</button>
           </div>
 
           <div class="card">
-            <h3 style="font-size:1.02rem;">3. ${ShriUI.esc(t('lipi.pdfImgLabel'))}</h3>
+            <h3 style="font-size:1.02rem;">3. ${ShriradhakrishnaUI.esc(t('lipi.pdfImgLabel'))}</h3>
             <p class="muted">Convert JPG, PNG, or WebP scans into a clean multi-page A4 PDF.</p>
             <input type="file" id="pdf-img-inp" class="input mb-1" accept="image/*" multiple />
-            <button type="button" class="btn btn-primary btn-sm" id="pdf-img-btn">${ShriUI.esc(t('lipi.pdfImgBtn'))}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="pdf-img-btn">${ShriradhakrishnaUI.esc(t('lipi.pdfImgBtn'))}</button>
           </div>
         </div>
       `}
@@ -281,9 +281,9 @@ window.ShriLipiPdf = (function () {
         inp.value = inputText;
         runConversion();
         out.value = outputText;
-        ShriUI.toast(t('lipi.cleanedDone'), 'success');
+        ShriradhakrishnaUI.toast(t('lipi.cleanedDone'), 'success');
       });
-      document.getElementById('lp-copy').addEventListener('click', () => ShriUI.copyText(outputText));
+      document.getElementById('lp-copy').addEventListener('click', () => ShriradhakrishnaUI.copyText(outputText));
       document.getElementById('lp-clear').addEventListener('click', () => {
         inputText = ''; outputText = '';
         inp.value = ''; out.value = '';
@@ -291,35 +291,35 @@ window.ShriLipiPdf = (function () {
     } else {
       document.getElementById('pdf-merge-btn').addEventListener('click', async () => {
         const files = Array.from(document.getElementById('pdf-merge-inp').files || []);
-        if (files.length < 2) { ShriUI.toast('Select at least 2 PDF files', 'warning'); return; }
+        if (files.length < 2) { ShriradhakrishnaUI.toast('Select at least 2 PDF files', 'warning'); return; }
         try {
-          const bufs = await Promise.all(files.map((f) => ShriUI.readFileAsArrayBuffer(f)));
-          const blob = await ShriPdf.mergePdfs(bufs);
-          ShriUI.downloadBlob(blob, 'shri-merged.pdf');
-          ShriUI.toast(t('msg.exported'), 'success');
-        } catch (err) { ShriUI.toast(err.message, 'error'); }
+          const bufs = await Promise.all(files.map((f) => ShriradhakrishnaUI.readFileAsArrayBuffer(f)));
+          const blob = await ShriradhakrishnaPdf.mergePdfs(bufs);
+          ShriradhakrishnaUI.downloadBlob(blob, 'shri-merged.pdf');
+          ShriradhakrishnaUI.toast(t('msg.exported'), 'success');
+        } catch (err) { ShriradhakrishnaUI.toast(err.message, 'error'); }
       });
 
       document.getElementById('pdf-split-btn').addEventListener('click', async () => {
         const file = document.getElementById('pdf-split-inp').files[0];
-        if (!file) { ShriUI.toast(t('msg.needInput'), 'warning'); return; }
+        if (!file) { ShriradhakrishnaUI.toast(t('msg.needInput'), 'warning'); return; }
         const range = document.getElementById('pdf-range-inp').value;
         const rot = parseInt(document.getElementById('pdf-rot-sel').value, 10) || 0;
         try {
-          const res = await ShriPdf.extractAndRotatePdf(await ShriUI.readFileAsArrayBuffer(file), range, rot);
-          ShriUI.downloadBlob(res.blob, `${ShriUI.safeFilename(ShriUI.baseName(file.name))}-extracted.pdf`);
-          ShriUI.toast(`${res.extractedPages} / ${res.totalPages} pages exported`, 'success');
-        } catch (err) { ShriUI.toast(err.message, 'error'); }
+          const res = await ShriradhakrishnaPdf.extractAndRotatePdf(await ShriradhakrishnaUI.readFileAsArrayBuffer(file), range, rot);
+          ShriradhakrishnaUI.downloadBlob(res.blob, `${ShriradhakrishnaUI.safeFilename(ShriradhakrishnaUI.baseName(file.name))}-extracted.pdf`);
+          ShriradhakrishnaUI.toast(`${res.extractedPages} / ${res.totalPages} pages exported`, 'success');
+        } catch (err) { ShriradhakrishnaUI.toast(err.message, 'error'); }
       });
 
       document.getElementById('pdf-img-btn').addEventListener('click', async () => {
         const files = Array.from(document.getElementById('pdf-img-inp').files || []);
-        if (!files.length) { ShriUI.toast(t('msg.needInput'), 'warning'); return; }
+        if (!files.length) { ShriradhakrishnaUI.toast(t('msg.needInput'), 'warning'); return; }
         try {
-          const blob = await ShriPdf.imagesToPdf(files);
-          ShriUI.downloadBlob(blob, 'shri-images-a4.pdf');
-          ShriUI.toast(t('msg.exported'), 'success');
-        } catch (err) { ShriUI.toast(err.message, 'error'); }
+          const blob = await ShriradhakrishnaPdf.imagesToPdf(files);
+          ShriradhakrishnaUI.downloadBlob(blob, 'shri-images-a4.pdf');
+          ShriradhakrishnaUI.toast(t('msg.exported'), 'success');
+        } catch (err) { ShriradhakrishnaUI.toast(err.message, 'error'); }
       });
     }
   }

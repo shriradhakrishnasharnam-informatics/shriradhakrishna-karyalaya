@@ -6,10 +6,10 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriNotes = (function () {
+window.ShriradhakrishnaNotes = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   const LARGE_JSON_THRESHOLD = 300 * 1024; // 300 KB -> fast raw mode
   const TREE_PAGE_SIZE = 100;
 
@@ -150,11 +150,11 @@ Welcome to the offline **Markdown Studio**!
     const isArr = Array.isArray(value);
     const isObj = value !== null && typeof value === 'object';
 
-    const prefix = key !== null ? `<span class="json-key">"${ShriUI.esc(key)}"</span>: ` : '';
+    const prefix = key !== null ? `<span class="json-key">"${ShriradhakrishnaUI.esc(key)}"</span>: ` : '';
     if (!isObj) {
       let cls = 'json-bool';
       let txt = String(value);
-      if (typeof value === 'string') { cls = 'json-str'; txt = `"${ShriUI.esc(value.length > 260 ? value.slice(0, 260) + '…' : value)}"`; }
+      if (typeof value === 'string') { cls = 'json-str'; txt = `"${ShriradhakrishnaUI.esc(value.length > 260 ? value.slice(0, 260) + '…' : value)}"`; }
       else if (typeof value === 'number') cls = 'json-num';
       wrap.innerHTML = `${prefix}<span class="${cls}">${txt}</span>`;
       return wrap;
@@ -220,29 +220,29 @@ Welcome to the offline **Markdown Studio**!
 
     containerEl.innerHTML = `
       <div class="module-header">
-        <h1>${ShriUI.esc(t('notes.title'))}</h1>
+        <h1>${ShriradhakrishnaUI.esc(t('notes.title'))}</h1>
         <div class="module-actions">
-          <button type="button" class="btn btn-sm" id="nt-open-btn">${ShriUI.esc(t('common.open'))} (.md/.txt/.json/.xml)</button>
+          <button type="button" class="btn btn-sm" id="nt-open-btn">${ShriradhakrishnaUI.esc(t('common.open'))} (.md/.txt/.json/.xml)</button>
           <input type="file" id="nt-file-input" accept=".md,.markdown,.txt,.json,.xml,.csv" style="display:none" />
         </div>
       </div>
 
       <div class="tabs">
-        <button type="button" class="tab-btn ${activeTab === 'md' ? 'active' : ''}" data-nt-tab="md">${ShriUI.esc(t('notes.tabMd'))}</button>
-        <button type="button" class="tab-btn ${activeTab === 'json' ? 'active' : ''}" data-nt-tab="json">${ShriUI.esc(t('notes.tabJson'))}</button>
+        <button type="button" class="tab-btn ${activeTab === 'md' ? 'active' : ''}" data-nt-tab="md">${ShriradhakrishnaUI.esc(t('notes.tabMd'))}</button>
+        <button type="button" class="tab-btn ${activeTab === 'json' ? 'active' : ''}" data-nt-tab="json">${ShriradhakrishnaUI.esc(t('notes.tabJson'))}</button>
       </div>
 
       ${activeTab === 'md' ? `
         <div class="toolbar">
-          <input type="text" id="md-name-inp" class="input input-inline" value="${ShriUI.esc(noteName)}" style="font-weight:700;" />
-          <input type="text" id="md-tags-inp" class="input input-inline" value="${ShriUI.esc(noteTags)}" placeholder="${ShriUI.esc(t('notes.tagsPlaceholder'))}" />
+          <input type="text" id="md-name-inp" class="input input-inline" value="${ShriradhakrishnaUI.esc(noteName)}" style="font-weight:700;" />
+          <input type="text" id="md-tags-inp" class="input input-inline" value="${ShriradhakrishnaUI.esc(noteTags)}" placeholder="${ShriradhakrishnaUI.esc(t('notes.tagsPlaceholder'))}" />
           <div class="tool-sep"></div>
-          <button type="button" class="tool-btn ${splitMode === 'split' ? 'active' : ''}" data-split="split">${ShriUI.esc(t('notes.splitView'))}</button>
-          <button type="button" class="tool-btn ${splitMode === 'edit' ? 'active' : ''}" data-split="edit">${ShriUI.esc(t('notes.editOnly'))}</button>
-          <button type="button" class="tool-btn ${splitMode === 'preview' ? 'active' : ''}" data-split="preview">${ShriUI.esc(t('notes.previewOnly'))}</button>
+          <button type="button" class="tool-btn ${splitMode === 'split' ? 'active' : ''}" data-split="split">${ShriradhakrishnaUI.esc(t('notes.splitView'))}</button>
+          <button type="button" class="tool-btn ${splitMode === 'edit' ? 'active' : ''}" data-split="edit">${ShriradhakrishnaUI.esc(t('notes.editOnly'))}</button>
+          <button type="button" class="tool-btn ${splitMode === 'preview' ? 'active' : ''}" data-split="preview">${ShriradhakrishnaUI.esc(t('notes.previewOnly'))}</button>
           <div class="tool-sep"></div>
-          <button type="button" class="btn btn-sm" id="md-new-btn">${ShriUI.esc(t('common.new'))}</button>
-          <button type="button" class="btn btn-primary btn-sm" id="md-save-btn">${ShriUI.esc(t('common.save'))}</button>
+          <button type="button" class="btn btn-sm" id="md-new-btn">${ShriradhakrishnaUI.esc(t('common.new'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="md-save-btn">${ShriradhakrishnaUI.esc(t('common.save'))}</button>
           <button type="button" class="btn btn-sm" id="md-dl-md">.md</button>
           <button type="button" class="btn btn-sm" id="md-dl-html">.html</button>
           <button type="button" class="btn btn-sm" id="md-dl-txt">.txt</button>
@@ -251,25 +251,25 @@ Welcome to the offline **Markdown Studio**!
           <div class="md-editor-pane">
             <textarea id="md-textarea" class="textarea md-textarea"></textarea>
           </div>
-          <div id="md-preview" class="md-preview">${ShriUI.markdownToHtml(mdText)}</div>
+          <div id="md-preview" class="md-preview">${ShriradhakrishnaUI.markdownToHtml(mdText)}</div>
         </div>
       ` : `
         <div class="toolbar" style="flex-wrap:wrap;gap:0.4rem;">
-          <input type="text" id="js-name-inp" class="input input-inline" value="${ShriUI.esc(jsonFileName)}" style="font-weight:700;max-width:190px;" />
-          <button type="button" class="tool-btn" id="js-validate">${ShriUI.esc(t('notes.validate'))}</button>
-          <button type="button" class="tool-btn" id="js-format">${ShriUI.esc(t('notes.format'))}</button>
-          <button type="button" class="tool-btn" id="js-minify">${ShriUI.esc(t('notes.minify'))}</button>
+          <input type="text" id="js-name-inp" class="input input-inline" value="${ShriradhakrishnaUI.esc(jsonFileName)}" style="font-weight:700;max-width:190px;" />
+          <button type="button" class="tool-btn" id="js-validate">${ShriradhakrishnaUI.esc(t('notes.validate'))}</button>
+          <button type="button" class="tool-btn" id="js-format">${ShriradhakrishnaUI.esc(t('notes.format'))}</button>
+          <button type="button" class="tool-btn" id="js-minify">${ShriradhakrishnaUI.esc(t('notes.minify'))}</button>
           <div class="tool-sep"></div>
-          <button type="button" class="tool-btn ${jsonViewMode === 'raw' ? 'active' : ''}" id="js-raw-btn">${ShriUI.esc(t('notes.rawView'))}</button>
-          <button type="button" class="tool-btn ${jsonViewMode === 'tree' ? 'active' : ''}" id="js-tree-btn">${ShriUI.esc(t('notes.treeView'))}</button>
+          <button type="button" class="tool-btn ${jsonViewMode === 'raw' ? 'active' : ''}" id="js-raw-btn">${ShriradhakrishnaUI.esc(t('notes.rawView'))}</button>
+          <button type="button" class="tool-btn ${jsonViewMode === 'tree' ? 'active' : ''}" id="js-tree-btn">${ShriradhakrishnaUI.esc(t('notes.treeView'))}</button>
           <div class="tool-sep"></div>
           <input type="search" id="js-find-inp" class="input input-inline" placeholder="Find in JSON…" style="max-width:160px;" />
           <button type="button" class="tool-btn" id="js-find-btn">Find</button>
           <div class="tool-sep"></div>
-          <button type="button" class="tool-btn" id="js-to-csv">${ShriUI.esc(t('notes.jsonToCsv'))}</button>
-          <button type="button" class="tool-btn" id="js-from-csv">${ShriUI.esc(t('notes.csvToJson'))}</button>
-          <button type="button" class="btn btn-primary btn-sm" id="js-save-btn">${ShriUI.esc(t('common.save'))}</button>
-          <button type="button" class="btn btn-sm" id="js-copy">${ShriUI.esc(t('common.copy'))}</button>
+          <button type="button" class="tool-btn" id="js-to-csv">${ShriradhakrishnaUI.esc(t('notes.jsonToCsv'))}</button>
+          <button type="button" class="tool-btn" id="js-from-csv">${ShriradhakrishnaUI.esc(t('notes.csvToJson'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="js-save-btn">${ShriradhakrishnaUI.esc(t('common.save'))}</button>
+          <button type="button" class="btn btn-sm" id="js-copy">${ShriradhakrishnaUI.esc(t('common.copy'))}</button>
           <button type="button" class="btn btn-sm" id="js-dl">.json / .xml</button>
         </div>
         ${isLargeJson ? `<div class="alert mb-1">बड़ी JSON फ़ाइल (${(jsonText.length / 1024).toFixed(0)} KB) — तीव्र संपादन मोड सक्रिय (Non-blocking Web Worker)</div>` : ''}
@@ -325,7 +325,7 @@ Welcome to the offline **Markdown Studio**!
                 : lines[idx].replace(/\[[xX]\]/, '[ ]');
               mdText = lines.join('\n');
               ta.value = mdText;
-              prev.innerHTML = ShriUI.markdownToHtml(mdText);
+              prev.innerHTML = ShriradhakrishnaUI.markdownToHtml(mdText);
               bindCheckboxes();
             }
           });
@@ -335,7 +335,7 @@ Welcome to the offline **Markdown Studio**!
 
       ta.addEventListener('input', () => {
         mdText = ta.value;
-        prev.innerHTML = ShriUI.markdownToHtml(mdText);
+        prev.innerHTML = ShriradhakrishnaUI.markdownToHtml(mdText);
         bindCheckboxes();
       });
 
@@ -345,7 +345,7 @@ Welcome to the offline **Markdown Studio**!
 
       document.getElementById('md-new-btn').addEventListener('click', newNote);
       document.getElementById('md-save-btn').addEventListener('click', async () => {
-        const saved = await ShriDB.saveFile({
+        const saved = await ShriradhakrishnaDB.saveFile({
           id: currentId || undefined,
           name: noteName.trim() || t('common.untitled'),
           type: 'note',
@@ -354,14 +354,14 @@ Welcome to the offline **Markdown Studio**!
           size: new TextEncoder().encode(mdText).length,
         });
         currentId = saved.id;
-        ShriUI.toast(t('msg.saved'), 'success');
+        ShriradhakrishnaUI.toast(t('msg.saved'), 'success');
       });
 
-      document.getElementById('md-dl-md').addEventListener('click', () => ShriUI.downloadText(mdText, `${ShriUI.safeFilename(noteName)}.md`, 'text/markdown;charset=utf-8'));
-      document.getElementById('md-dl-txt').addEventListener('click', () => ShriUI.downloadText(mdText, `${ShriUI.safeFilename(noteName)}.txt`));
+      document.getElementById('md-dl-md').addEventListener('click', () => ShriradhakrishnaUI.downloadText(mdText, `${ShriradhakrishnaUI.safeFilename(noteName)}.md`, 'text/markdown;charset=utf-8'));
+      document.getElementById('md-dl-txt').addEventListener('click', () => ShriradhakrishnaUI.downloadText(mdText, `${ShriradhakrishnaUI.safeFilename(noteName)}.txt`));
       document.getElementById('md-dl-html').addEventListener('click', () => {
-        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${ShriUI.esc(noteName)}</title></head><body style="max-width:780px;margin:2rem auto;font-family:sans-serif;line-height:1.8;">${ShriUI.markdownToHtml(mdText)}</body></html>`;
-        ShriUI.downloadText(html, `${ShriUI.safeFilename(noteName)}.html`, 'text/html;charset=utf-8');
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${ShriradhakrishnaUI.esc(noteName)}</title></head><body style="max-width:780px;margin:2rem auto;font-family:sans-serif;line-height:1.8;">${ShriradhakrishnaUI.markdownToHtml(mdText)}</body></html>`;
+        ShriradhakrishnaUI.downloadText(html, `${ShriradhakrishnaUI.safeFilename(noteName)}.html`, 'text/html;charset=utf-8');
       });
     } else {
       const nameInp = document.getElementById('js-name-inp');
@@ -399,7 +399,7 @@ Welcome to the offline **Markdown Studio**!
               jsonErrorLoc = res.loc || null;
               jsonStatus = `${t('notes.invalidSyntax')}: ${res.error}`;
               updateStatusBanner();
-              treeBox.innerHTML = `<div class="alert alert-warning">${ShriUI.esc(res.error)}</div>`;
+              treeBox.innerHTML = `<div class="alert alert-warning">${ShriradhakrishnaUI.esc(res.error)}</div>`;
               return;
             }
             parsedRoot = res.parsed;
@@ -522,7 +522,7 @@ Welcome to the offline **Markdown Studio**!
       });
 
       document.getElementById('js-save-btn').addEventListener('click', async () => {
-        const saved = await ShriDB.saveFile({
+        const saved = await ShriradhakrishnaDB.saveFile({
           id: currentId || undefined,
           name: jsonFileName.trim() || 'shri-data.json',
           type: 'json',
@@ -531,14 +531,14 @@ Welcome to the offline **Markdown Studio**!
           size: new TextEncoder().encode(jsonText).length,
         });
         currentId = saved.id;
-        ShriUI.toast(t('msg.saved'), 'success');
+        ShriradhakrishnaUI.toast(t('msg.saved'), 'success');
       });
 
-      document.getElementById('js-copy').addEventListener('click', () => ShriUI.copyText(jsonText));
+      document.getElementById('js-copy').addEventListener('click', () => ShriradhakrishnaUI.copyText(jsonText));
       document.getElementById('js-dl').addEventListener('click', () => {
         const isXml = jsonText.trim().startsWith('<');
         const fn = jsonFileName.trim() || `shri-data.${isXml ? 'xml' : 'json'}`;
-        ShriUI.downloadText(jsonText, fn, isXml ? 'application/xml' : 'application/json');
+        ShriradhakrishnaUI.downloadText(jsonText, fn, isXml ? 'application/xml' : 'application/json');
       });
     }
   }
@@ -566,8 +566,8 @@ Welcome to the offline **Markdown Studio**!
   }
 
   async function openFile(file) {
-    const ext = ShriUI.getExt(file.name);
-    const text = await ShriUI.readFileAsText(file);
+    const ext = ShriradhakrishnaUI.getExt(file.name);
+    const text = await ShriradhakrishnaUI.readFileAsText(file);
     currentId = null;
     parsedRoot = null;
     jsonErrorLoc = null;

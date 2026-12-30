@@ -6,10 +6,10 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriSheet = (function () {
+window.ShriradhakrishnaSheet = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   let containerEl = null;
   let currentId = null;
   let wbName = 'Budget Sheet';
@@ -235,16 +235,16 @@ window.ShriSheet = (function () {
     containerEl.innerHTML = `
       <div class="module-header">
         <div class="row" style="flex:1;min-width:220px;">
-          <h1>${ShriUI.esc(t('sheet.title'))}</h1>
-          <input type="text" id="sheet-name-input" class="input input-inline" value="${ShriUI.esc(wbName)}" style="max-width:220px;font-weight:700;" />
+          <h1>${ShriradhakrishnaUI.esc(t('sheet.title'))}</h1>
+          <input type="text" id="sheet-name-input" class="input input-inline" value="${ShriradhakrishnaUI.esc(wbName)}" style="max-width:220px;font-weight:700;" />
         </div>
         <div class="module-actions">
-          <button type="button" class="btn btn-sm" id="sheet-new-btn">${ShriUI.esc(t('common.new'))}</button>
-          <button type="button" class="btn btn-primary btn-sm" id="sheet-save-btn">${ShriUI.esc(t('common.save'))}</button>
-          <button type="button" class="btn btn-sm" id="sheet-open-btn">${ShriUI.esc(t('sheet.importFile'))}</button>
+          <button type="button" class="btn btn-sm" id="sheet-new-btn">${ShriradhakrishnaUI.esc(t('common.new'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="sheet-save-btn">${ShriradhakrishnaUI.esc(t('common.save'))}</button>
+          <button type="button" class="btn btn-sm" id="sheet-open-btn">${ShriradhakrishnaUI.esc(t('sheet.importFile'))}</button>
           <input type="file" id="sheet-file-input" accept=".xlsx,.csv,.tsv" style="display:none" />
           <select id="sheet-export-sel" class="select select-inline">
-            <option value="">${ShriUI.esc(t('common.export'))}...</option>
+            <option value="">${ShriradhakrishnaUI.esc(t('common.export'))}...</option>
             <option value="xlsx">.xlsx (Excel OOXML)</option>
             <option value="csv">.csv</option>
             <option value="tsv">.tsv</option>
@@ -254,23 +254,23 @@ window.ShriSheet = (function () {
       </div>
 
       <div class="toolbar">
-        <button type="button" class="tool-btn" id="sh-add-row">${ShriUI.esc(t('sheet.addRow'))}</button>
-        <button type="button" class="tool-btn" id="sh-del-row">${ShriUI.esc(t('sheet.delRow'))}</button>
-        <button type="button" class="tool-btn" id="sh-add-col">${ShriUI.esc(t('sheet.addCol'))}</button>
-        <button type="button" class="tool-btn" id="sh-del-col">${ShriUI.esc(t('sheet.delCol'))}</button>
+        <button type="button" class="tool-btn" id="sh-add-row">${ShriradhakrishnaUI.esc(t('sheet.addRow'))}</button>
+        <button type="button" class="tool-btn" id="sh-del-row">${ShriradhakrishnaUI.esc(t('sheet.delRow'))}</button>
+        <button type="button" class="tool-btn" id="sh-add-col">${ShriradhakrishnaUI.esc(t('sheet.addCol'))}</button>
+        <button type="button" class="tool-btn" id="sh-del-col">${ShriradhakrishnaUI.esc(t('sheet.delCol'))}</button>
         <div class="tool-sep"></div>
-        <button type="button" class="tool-btn" id="sh-bold">${ShriUI.esc(t('sheet.boldCell'))}</button>
-        <button type="button" class="tool-btn" id="sh-inr">${ShriUI.esc(t('sheet.currencyINR'))}</button>
-        <button type="button" class="tool-btn ${freezeHeader ? 'active' : ''}" id="sh-freeze">${ShriUI.esc(t('sheet.freezeHeader'))}</button>
+        <button type="button" class="tool-btn" id="sh-bold">${ShriradhakrishnaUI.esc(t('sheet.boldCell'))}</button>
+        <button type="button" class="tool-btn" id="sh-inr">${ShriradhakrishnaUI.esc(t('sheet.currencyINR'))}</button>
+        <button type="button" class="tool-btn ${freezeHeader ? 'active' : ''}" id="sh-freeze">${ShriradhakrishnaUI.esc(t('sheet.freezeHeader'))}</button>
         <div class="tool-sep"></div>
-        <button type="button" class="tool-btn" id="sh-sort-asc">${ShriUI.esc(t('sheet.sortAsc'))}</button>
-        <button type="button" class="tool-btn" id="sh-sort-desc">${ShriUI.esc(t('sheet.sortDesc'))}</button>
-        <input type="search" id="sh-filter" class="input input-inline" value="${ShriUI.esc(filterText)}" placeholder="${ShriUI.esc(t('sheet.filterPlaceholder'))}" style="margin-left:auto;padding:0.25rem 0.55rem;" />
+        <button type="button" class="tool-btn" id="sh-sort-asc">${ShriradhakrishnaUI.esc(t('sheet.sortAsc'))}</button>
+        <button type="button" class="tool-btn" id="sh-sort-desc">${ShriradhakrishnaUI.esc(t('sheet.sortDesc'))}</button>
+        <input type="search" id="sh-filter" class="input input-inline" value="${ShriradhakrishnaUI.esc(filterText)}" placeholder="${ShriradhakrishnaUI.esc(t('sheet.filterPlaceholder'))}" style="margin-left:auto;padding:0.25rem 0.55rem;" />
       </div>
 
       <div class="sheet-formula-bar">
         <span class="cell-ref-badge" id="sh-cell-ref">${refLabel}</span>
-        <input type="text" id="sh-formula-input" class="input mono" value="${ShriUI.esc(selectedRaw)}" placeholder="Value or =SUM(A1:A5)" />
+        <input type="text" id="sh-formula-input" class="input mono" value="${ShriradhakrishnaUI.esc(selectedRaw)}" placeholder="Value or =SUM(A1:A5)" />
       </div>
 
       <div class="sheet-grid-wrap">
@@ -291,7 +291,7 @@ window.ShriSheet = (function () {
                     const fmt = (sh.formats || {})[cellKey(r, c)] || {};
                     const style = `${fmt.bold ? 'font-weight:700;' : ''}${fmt.inr ? 'text-align:right;' : ''}`;
                     const disp = formatDisplay(val, sh, r, c);
-                    return `<td><input type="text" class="sheet-cell-input" data-r="${r}" data-c="${c}" value="${ShriUI.esc(disp)}" style="${style}" /></td>`;
+                    return `<td><input type="text" class="sheet-cell-input" data-r="${r}" data-c="${c}" value="${ShriradhakrishnaUI.esc(disp)}" style="${style}" /></td>`;
                   }).join('')}
                 </tr>
               `;
@@ -302,15 +302,15 @@ window.ShriSheet = (function () {
 
       <div class="sheet-tabs-bar">
         ${sheets.map((s, i) => `
-          <button type="button" class="sheet-tab ${i === activeSheetIdx ? 'active' : ''}" data-sheet-idx="${i}">${ShriUI.esc(s.name)}</button>
+          <button type="button" class="sheet-tab ${i === activeSheetIdx ? 'active' : ''}" data-sheet-idx="${i}">${ShriradhakrishnaUI.esc(s.name)}</button>
         `).join('')}
-        <button type="button" class="btn btn-sm" id="sh-add-tab">${ShriUI.esc(t('sheet.addSheet'))}</button>
-        <button type="button" class="btn btn-sm" id="sh-ren-tab">${ShriUI.esc(t('sheet.renameSheet'))}</button>
-        <button type="button" class="btn btn-sm" id="sh-del-tab">${ShriUI.esc(t('sheet.deleteSheet'))}</button>
+        <button type="button" class="btn btn-sm" id="sh-add-tab">${ShriradhakrishnaUI.esc(t('sheet.addSheet'))}</button>
+        <button type="button" class="btn btn-sm" id="sh-ren-tab">${ShriradhakrishnaUI.esc(t('sheet.renameSheet'))}</button>
+        <button type="button" class="btn btn-sm" id="sh-del-tab">${ShriradhakrishnaUI.esc(t('sheet.deleteSheet'))}</button>
       </div>
 
       <div class="status-bar">
-        <span>${ShriUI.esc(t('sheet.formulaHint'))}</span>
+        <span>${ShriradhakrishnaUI.esc(t('sheet.formulaHint'))}</span>
       </div>
     `;
 
@@ -425,7 +425,7 @@ window.ShriSheet = (function () {
       render();
     });
     document.getElementById('sh-ren-tab').addEventListener('click', async () => {
-      const name = await ShriUI.promptDialog({ title: t('sheet.renameSheet'), label: t('common.name'), value: sh.name });
+      const name = await ShriradhakrishnaUI.promptDialog({ title: t('sheet.renameSheet'), label: t('common.name'), value: sh.name });
       if (name) { sh.name = name; render(); }
     });
     document.getElementById('sh-del-tab').addEventListener('click', () => {
@@ -450,16 +450,16 @@ window.ShriSheet = (function () {
       const fmt = e.target.value;
       e.target.value = '';
       if (!fmt) return;
-      const fname = ShriUI.safeFilename(wbName, 'spreadsheet');
+      const fname = ShriradhakrishnaUI.safeFilename(wbName, 'spreadsheet');
       if (fmt === 'xlsx') {
         const blob = await ShriOOXML.exportXlsx(sheets);
-        ShriUI.downloadBlob(blob, `${fname}.xlsx`);
+        ShriradhakrishnaUI.downloadBlob(blob, `${fname}.xlsx`);
       } else if (fmt === 'csv') {
         const evalRows = sh.rows.map((row) => row.map((v) => evalCell(v, sh)));
-        ShriUI.downloadText(ShriOOXML.toDelimited(evalRows, ','), `${fname}.csv`, 'text/csv;charset=utf-8');
+        ShriradhakrishnaUI.downloadText(ShriOOXML.toDelimited(evalRows, ','), `${fname}.csv`, 'text/csv;charset=utf-8');
       } else if (fmt === 'tsv') {
         const evalRows = sh.rows.map((row) => row.map((v) => evalCell(v, sh)));
-        ShriUI.downloadText(ShriOOXML.toDelimited(evalRows, '\t'), `${fname}.tsv`, 'text/tab-separated-values;charset=utf-8');
+        ShriradhakrishnaUI.downloadText(ShriOOXML.toDelimited(evalRows, '\t'), `${fname}.tsv`, 'text/tab-separated-values;charset=utf-8');
       } else if (fmt === 'json') {
         const head = sh.rows[0].map((h, i) => h || `col_${i + 1}`);
         const objs = sh.rows.slice(1)
@@ -469,9 +469,9 @@ window.ShriSheet = (function () {
             head.forEach((h, i) => { o[h] = evalCell(r[i], sh); });
             return o;
           });
-        ShriUI.downloadText(JSON.stringify(objs, null, 2), `${fname}.json`, 'application/json');
+        ShriradhakrishnaUI.downloadText(JSON.stringify(objs, null, 2), `${fname}.json`, 'application/json');
       }
-      ShriUI.toast(t('msg.exported'), 'success');
+      ShriradhakrishnaUI.toast(t('msg.exported'), 'success');
     });
   }
 
@@ -486,7 +486,7 @@ window.ShriSheet = (function () {
 
   async function saveSheet() {
     const payload = { sheets };
-    const saved = await ShriDB.saveFile({
+    const saved = await ShriradhakrishnaDB.saveFile({
       id: currentId || undefined,
       name: wbName.trim() || t('common.untitled'),
       type: 'sheet',
@@ -494,7 +494,7 @@ window.ShriSheet = (function () {
       size: JSON.stringify(payload).length,
     });
     currentId = saved.id;
-    ShriUI.toast(t('msg.saved'), 'success');
+    ShriradhakrishnaUI.toast(t('msg.saved'), 'success');
   }
 
   function loadRecord(record) {
@@ -506,23 +506,23 @@ window.ShriSheet = (function () {
   }
 
   async function openFile(file) {
-    const ext = ShriUI.getExt(file.name);
+    const ext = ShriradhakrishnaUI.getExt(file.name);
     try {
       if (ext === 'xlsx') {
-        const parsed = await ShriOOXML.importXlsx(await ShriUI.readFileAsArrayBuffer(file));
+        const parsed = await ShriOOXML.importXlsx(await ShriradhakrishnaUI.readFileAsArrayBuffer(file));
         sheets = parsed.map((s) => ({ name: s.name, formats: {}, rows: s.rows }));
       } else {
-        const text = await ShriUI.readFileAsText(file);
+        const text = await ShriradhakrishnaUI.readFileAsText(file);
         const delim = ext === 'tsv' ? '\t' : ',';
         sheets = [{ name: 'Sheet1', formats: {}, rows: ShriOOXML.parseDelimited(text, delim) }];
       }
       currentId = null;
-      wbName = ShriUI.baseName(file.name);
+      wbName = ShriradhakrishnaUI.baseName(file.name);
       activeSheetIdx = 0;
       render();
-      ShriUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
+      ShriradhakrishnaUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
     } catch (err) {
-      ShriUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
+      ShriradhakrishnaUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
     }
   }
 

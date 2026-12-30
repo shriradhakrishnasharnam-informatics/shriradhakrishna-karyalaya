@@ -9,7 +9,7 @@
 window.ShriReader = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   let containerEl = null;
   let mode = 'empty'; // empty | epub | pdf | image
   let epub = null; // { title, author, chapters, key }
@@ -30,44 +30,44 @@ window.ShriReader = (function () {
 
     containerEl.innerHTML = `
       <div class="module-header">
-        <h1>${ShriUI.esc(t('reader.title'))}</h1>
+        <h1>${ShriradhakrishnaUI.esc(t('reader.title'))}</h1>
         <div class="module-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="rd-open-btn">${ShriUI.esc(t('reader.openFile'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="rd-open-btn">${ShriradhakrishnaUI.esc(t('reader.openFile'))}</button>
           <input type="file" id="rd-file-input" accept=".epub,.pdf,image/*" style="display:none" />
-          ${mode !== 'empty' ? `<button type="button" class="btn btn-sm" id="rd-fs-btn">${ShriUI.esc(t('common.fullscreen'))}</button>` : ''}
+          ${mode !== 'empty' ? `<button type="button" class="btn btn-sm" id="rd-fs-btn">${ShriradhakrishnaUI.esc(t('common.fullscreen'))}</button>` : ''}
         </div>
       </div>
 
       ${mode === 'empty' ? `
         <div class="empty-state">
-          <p style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">◰ ${ShriUI.esc(t('reader.title'))}</p>
-          <p>${ShriUI.esc(t('reader.emptyHint'))}</p>
-          <button type="button" class="btn btn-primary mt-1" id="rd-empty-open">${ShriUI.esc(t('reader.openFile'))}</button>
+          <p style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">◰ ${ShriradhakrishnaUI.esc(t('reader.title'))}</p>
+          <p>${ShriradhakrishnaUI.esc(t('reader.emptyHint'))}</p>
+          <button type="button" class="btn btn-primary mt-1" id="rd-empty-open">${ShriradhakrishnaUI.esc(t('reader.openFile'))}</button>
         </div>
       ` : mode === 'epub' && epub ? `
         <div class="toolbar">
-          <strong>${ShriUI.esc(epub.title)}</strong>
-          ${epub.author ? `<span class="muted">· ${ShriUI.esc(epub.author)}</span>` : ''}
+          <strong>${ShriradhakrishnaUI.esc(epub.title)}</strong>
+          ${epub.author ? `<span class="muted">· ${ShriradhakrishnaUI.esc(epub.author)}</span>` : ''}
           <div class="tool-sep"></div>
-          <label class="muted">${ShriUI.esc(t('reader.fontSize'))}:</label>
+          <label class="muted">${ShriradhakrishnaUI.esc(t('reader.fontSize'))}:</label>
           <input type="range" id="rd-font-range" min="13" max="30" value="${fontSize}" />
-          <label class="muted">${ShriUI.esc(t('reader.lineHeight'))}:</label>
+          <label class="muted">${ShriradhakrishnaUI.esc(t('reader.lineHeight'))}:</label>
           <input type="range" id="rd-lh-range" min="1.3" max="2.5" step="0.1" value="${lineHeight}" />
           <div class="tool-sep"></div>
           <select id="rd-theme-sel" class="select select-inline" style="padding:0.22rem 0.45rem;font-size:0.82rem;">
-            <option value="light" ${theme === 'light' ? 'selected' : ''}>${ShriUI.esc(t('reader.themeLight'))}</option>
-            <option value="sepia" ${theme === 'sepia' ? 'selected' : ''}>${ShriUI.esc(t('reader.themeSepia'))}</option>
-            <option value="dark" ${theme === 'dark' ? 'selected' : ''}>${ShriUI.esc(t('reader.themeDark'))}</option>
-            <option value="gray" ${theme === 'gray' ? 'selected' : ''}>${ShriUI.esc(t('reader.themeGray'))}</option>
+            <option value="light" ${theme === 'light' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('reader.themeLight'))}</option>
+            <option value="sepia" ${theme === 'sepia' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('reader.themeSepia'))}</option>
+            <option value="dark" ${theme === 'dark' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('reader.themeDark'))}</option>
+            <option value="gray" ${theme === 'gray' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('reader.themeGray'))}</option>
           </select>
         </div>
 
         <div class="reader-layout">
           <aside class="reader-toc">
-            <h3 style="font-size:0.95rem;margin-bottom:0.45rem;">${ShriUI.esc(t('reader.toc'))} (${epub.chapters.length})</h3>
+            <h3 style="font-size:0.95rem;margin-bottom:0.45rem;">${ShriradhakrishnaUI.esc(t('reader.toc'))} (${epub.chapters.length})</h3>
             ${epub.chapters.map((ch, i) => `
               <button type="button" class="toc-item ${i === chapterIdx ? 'active' : ''}" data-ch-idx="${i}">
-                ${i + 1}. ${ShriUI.esc(ch.title)}
+                ${i + 1}. ${ShriradhakrishnaUI.esc(ch.title)}
               </button>
             `).join('')}
           </aside>
@@ -76,28 +76,28 @@ window.ShriReader = (function () {
               ${epub.chapters[chapterIdx] ? epub.chapters[chapterIdx].html : ''}
             </article>
             <div class="row between mt-1">
-              <button type="button" class="btn btn-sm" id="rd-prev-ch" ${chapterIdx <= 0 ? 'disabled' : ''}>← ${ShriUI.esc(t('common.prev'))}</button>
-              <span class="muted">${ShriUI.esc(t('reader.pageInfo'))} ${chapterIdx + 1} / ${epub.chapters.length}</span>
-              <button type="button" class="btn btn-sm" id="rd-next-ch" ${chapterIdx >= epub.chapters.length - 1 ? 'disabled' : ''}>${ShriUI.esc(t('common.next'))} →</button>
+              <button type="button" class="btn btn-sm" id="rd-prev-ch" ${chapterIdx <= 0 ? 'disabled' : ''}>← ${ShriradhakrishnaUI.esc(t('common.prev'))}</button>
+              <span class="muted">${ShriradhakrishnaUI.esc(t('reader.pageInfo'))} ${chapterIdx + 1} / ${epub.chapters.length}</span>
+              <button type="button" class="btn btn-sm" id="rd-next-ch" ${chapterIdx >= epub.chapters.length - 1 ? 'disabled' : ''}>${ShriradhakrishnaUI.esc(t('common.next'))} →</button>
             </div>
           </div>
         </div>
       ` : mode === 'pdf' ? `
         <div class="alert alert-info mb-1">
-          <strong>${ShriUI.esc(pdfName)}</strong> — ${ShriUI.esc(t('reader.pdfNote'))}
+          <strong>${ShriradhakrishnaUI.esc(pdfName)}</strong> — ${ShriradhakrishnaUI.esc(t('reader.pdfNote'))}
         </div>
-        <iframe id="rd-pdf-frame" class="pdf-frame" src="${pdfUrl}" title="${ShriUI.esc(pdfName)}"></iframe>
+        <iframe id="rd-pdf-frame" class="pdf-frame" src="${pdfUrl}" title="${ShriradhakrishnaUI.esc(pdfName)}"></iframe>
       ` : `
         <div class="toolbar">
-          <strong>${ShriUI.esc(imgName)}</strong>
+          <strong>${ShriradhakrishnaUI.esc(imgName)}</strong>
           <div class="tool-sep"></div>
-          <button type="button" class="tool-btn" id="rd-img-in">${ShriUI.esc(t('reader.zoomIn'))} +</button>
-          <button type="button" class="tool-btn" id="rd-img-out">${ShriUI.esc(t('reader.zoomOut'))} -</button>
-          <button type="button" class="tool-btn" id="rd-img-rot">${ShriUI.esc(t('reader.rotate'))}</button>
-          <button type="button" class="tool-btn" id="rd-img-reset">${ShriUI.esc(t('common.reset'))}</button>
+          <button type="button" class="tool-btn" id="rd-img-in">${ShriradhakrishnaUI.esc(t('reader.zoomIn'))} +</button>
+          <button type="button" class="tool-btn" id="rd-img-out">${ShriradhakrishnaUI.esc(t('reader.zoomOut'))} -</button>
+          <button type="button" class="tool-btn" id="rd-img-rot">${ShriradhakrishnaUI.esc(t('reader.rotate'))}</button>
+          <button type="button" class="tool-btn" id="rd-img-reset">${ShriradhakrishnaUI.esc(t('common.reset'))}</button>
         </div>
         <div class="image-stage" id="rd-img-stage">
-          <img id="rd-img-el" src="${imgUrl}" alt="${ShriUI.esc(imgName)}" style="transform:scale(${imgZoom}) rotate(${imgRotate}deg);" />
+          <img id="rd-img-el" src="${imgUrl}" alt="${ShriradhakrishnaUI.esc(imgName)}" style="transform:scale(${imgZoom}) rotate(${imgRotate}deg);" />
         </div>
       `}
     `;
@@ -124,7 +124,7 @@ window.ShriReader = (function () {
     }
 
     if (mode === 'epub' && epub) {
-      const saveBookmark = () => ShriDB.setBookmark(`epub:${epub.key}`, { chapterIdx, title: epub.title });
+      const saveBookmark = () => ShriradhakrishnaDB.setBookmark(`epub:${epub.key}`, { chapterIdx, title: epub.title });
 
       containerEl.querySelectorAll('[data-ch-idx]').forEach((b) => {
         b.addEventListener('click', () => {
@@ -167,18 +167,18 @@ window.ShriReader = (function () {
   }
 
   async function openFile(file) {
-    const ext = ShriUI.getExt(file.name);
+    const ext = ShriradhakrishnaUI.getExt(file.name);
     const mime = (file.type || '').toLowerCase();
     try {
       if (ext === 'epub') {
-        const parsed = await ShriOOXML.importEpub(await ShriUI.readFileAsArrayBuffer(file));
+        const parsed = await ShriOOXML.importEpub(await ShriradhakrishnaUI.readFileAsArrayBuffer(file));
         const key = `${file.name}_${file.size}`;
         epub = { title: parsed.title, author: parsed.author, chapters: parsed.chapters, key };
-        const bm = await ShriDB.getBookmark(`epub:${key}`);
+        const bm = await ShriradhakrishnaDB.getBookmark(`epub:${key}`);
         chapterIdx = bm && Number.isInteger(bm.chapterIdx) && bm.chapterIdx < parsed.chapters.length ? bm.chapterIdx : 0;
         mode = 'epub';
         render();
-        if (bm) ShriUI.toast(t('reader.bookmarkSaved'), 'info');
+        if (bm) ShriradhakrishnaUI.toast(t('reader.bookmarkSaved'), 'info');
       } else if (ext === 'pdf' || mime === 'application/pdf') {
         if (pdfUrl) URL.revokeObjectURL(pdfUrl);
         pdfUrl = URL.createObjectURL(file);
@@ -194,10 +194,10 @@ window.ShriReader = (function () {
         mode = 'image';
         render();
       } else {
-        ShriUI.toast(t('msg.invalidFile'), 'warning');
+        ShriradhakrishnaUI.toast(t('msg.invalidFile'), 'warning');
       }
     } catch (err) {
-      ShriUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
+      ShriradhakrishnaUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
     }
   }
 

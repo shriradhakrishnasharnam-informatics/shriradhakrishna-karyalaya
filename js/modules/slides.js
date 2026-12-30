@@ -6,10 +6,10 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriSlides = (function () {
+window.ShriradhakrishnaSlides = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   let containerEl = null;
   let currentId = null;
   let deckName = 'Shriradhakrishna Karyalaya Deck';
@@ -42,28 +42,28 @@ window.ShriSlides = (function () {
     const bulletsHtml = (text) => {
       const lines = String(text || '').split('\n').map((l) => l.trim()).filter(Boolean);
       if (!lines.length) return '';
-      return `<ul>${lines.map((l) => `<li>${ShriUI.esc(l)}</li>`).join('')}</ul>`;
+      return `<ul>${lines.map((l) => `<li>${ShriradhakrishnaUI.esc(l)}</li>`).join('')}</ul>`;
     };
     let inner = '';
     if (sl.layout === 'title') {
-      inner = `<div style="text-align:center;"><h2>${ShriUI.esc(sl.title)}</h2><p style="white-space:pre-line;font-size:1.15rem;opacity:0.86;">${ShriUI.esc(sl.subtitle || sl.body)}</p></div>`;
+      inner = `<div style="text-align:center;"><h2>${ShriradhakrishnaUI.esc(sl.title)}</h2><p style="white-space:pre-line;font-size:1.15rem;opacity:0.86;">${ShriradhakrishnaUI.esc(sl.subtitle || sl.body)}</p></div>`;
     } else if (sl.layout === 'two-col') {
-      inner = `<h2>${ShriUI.esc(sl.title)}</h2><div class="slide-two-col"><div>${bulletsHtml(sl.body)}</div><div>${bulletsHtml(sl.bodyRight)}</div></div>`;
+      inner = `<h2>${ShriradhakrishnaUI.esc(sl.title)}</h2><div class="slide-two-col"><div>${bulletsHtml(sl.body)}</div><div>${bulletsHtml(sl.bodyRight)}</div></div>`;
     } else if (sl.layout === 'quote') {
-      inner = `<div class="slide-quote-text">“${ShriUI.esc(sl.title)}”</div><p style="text-align:center;margin-top:0.9rem;opacity:0.8;">— ${ShriUI.esc(sl.subtitle || sl.body)}</p>`;
+      inner = `<div class="slide-quote-text">“${ShriradhakrishnaUI.esc(sl.title)}”</div><p style="text-align:center;margin-top:0.9rem;opacity:0.8;">— ${ShriradhakrishnaUI.esc(sl.subtitle || sl.body)}</p>`;
     } else if (sl.layout === 'image') {
-      inner = `<h2 style="text-align:center;">${ShriUI.esc(sl.title)}</h2>${sl.image ? `<img src="${sl.image}" class="slide-stage-img" alt="" />` : `<p class="muted" style="text-align:center;">${ShriUI.esc(t('slide.uploadImage'))}</p>`}`;
+      inner = `<h2 style="text-align:center;">${ShriradhakrishnaUI.esc(sl.title)}</h2>${sl.image ? `<img src="${sl.image}" class="slide-stage-img" alt="" />` : `<p class="muted" style="text-align:center;">${ShriradhakrishnaUI.esc(t('slide.uploadImage'))}</p>`}`;
     } else {
-      inner = `<h2>${ShriUI.esc(sl.title)}</h2>${bulletsHtml(sl.body)}`;
+      inner = `<h2>${ShriradhakrishnaUI.esc(sl.title)}</h2>${bulletsHtml(sl.body)}`;
     }
-    return `<div class="slide-stage slide-theme-${ShriUI.esc(currentTheme)}">${inner}</div>`;
+    return `<div class="slide-stage slide-theme-${ShriradhakrishnaUI.esc(currentTheme)}">${inner}</div>`;
   }
 
   function render() {
     if (!containerEl) containerEl = document.getElementById('view-slide');
     if (!containerEl) return;
     if (!slides.length) {
-      slides.push({ id: ShriUI.uid('sl'), layout: 'title', title: t('slide.title'), subtitle: '', body: '', bodyRight: '', image: '', notes: '' });
+      slides.push({ id: ShriradhakrishnaUI.uid('sl'), layout: 'title', title: t('slide.title'), subtitle: '', body: '', bodyRight: '', image: '', notes: '' });
     }
     if (activeIdx >= slides.length) activeIdx = slides.length - 1;
     const sl = slides[activeIdx];
@@ -71,40 +71,40 @@ window.ShriSlides = (function () {
     containerEl.innerHTML = `
       <div class="module-header">
         <div class="row" style="flex:1;min-width:220px;">
-          <h1>${ShriUI.esc(t('slide.title'))}</h1>
-          <input type="text" id="sl-deck-name" class="input input-inline" value="${ShriUI.esc(deckName)}" style="max-width:230px;font-weight:700;" />
+          <h1>${ShriradhakrishnaUI.esc(t('slide.title'))}</h1>
+          <input type="text" id="sl-deck-name" class="input input-inline" value="${ShriradhakrishnaUI.esc(deckName)}" style="max-width:230px;font-weight:700;" />
         </div>
         <div class="module-actions">
-          <button type="button" class="btn btn-sm" id="sl-new-btn">${ShriUI.esc(t('common.new'))}</button>
-          <button type="button" class="btn btn-primary btn-sm" id="sl-save-btn">${ShriUI.esc(t('common.save'))}</button>
-          <button type="button" class="btn btn-sm" id="sl-present-btn">▶ ${ShriUI.esc(t('slide.present'))}</button>
-          <button type="button" class="btn btn-sm" id="sl-open-btn">${ShriUI.esc(t('slide.importFile'))}</button>
+          <button type="button" class="btn btn-sm" id="sl-new-btn">${ShriradhakrishnaUI.esc(t('common.new'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="sl-save-btn">${ShriradhakrishnaUI.esc(t('common.save'))}</button>
+          <button type="button" class="btn btn-sm" id="sl-present-btn">▶ ${ShriradhakrishnaUI.esc(t('slide.present'))}</button>
+          <button type="button" class="btn btn-sm" id="sl-open-btn">${ShriradhakrishnaUI.esc(t('slide.importFile'))}</button>
           <input type="file" id="sl-file-input" accept=".pptx" style="display:none" />
           <button type="button" class="btn btn-sm" id="sl-export-pptx">.pptx</button>
-          <button type="button" class="btn btn-sm" id="sl-export-pdf">${ShriUI.esc(t('slide.exportPdf'))}</button>
+          <button type="button" class="btn btn-sm" id="sl-export-pdf">${ShriradhakrishnaUI.esc(t('slide.exportPdf'))}</button>
         </div>
       </div>
 
       <div class="toolbar">
-        <button type="button" class="tool-btn" id="sl-add-btn">${ShriUI.esc(t('slide.addSlide'))}</button>
-        <button type="button" class="tool-btn" id="sl-dup-btn">${ShriUI.esc(t('common.duplicate'))}</button>
-        <button type="button" class="tool-btn" id="sl-up-btn">↑ ${ShriUI.esc(t('slide.moveUp'))}</button>
-        <button type="button" class="tool-btn" id="sl-down-btn">↓ ${ShriUI.esc(t('slide.moveDown'))}</button>
-        <button type="button" class="tool-btn" id="sl-del-btn">✕ ${ShriUI.esc(t('common.delete'))}</button>
+        <button type="button" class="tool-btn" id="sl-add-btn">${ShriradhakrishnaUI.esc(t('slide.addSlide'))}</button>
+        <button type="button" class="tool-btn" id="sl-dup-btn">${ShriradhakrishnaUI.esc(t('common.duplicate'))}</button>
+        <button type="button" class="tool-btn" id="sl-up-btn">↑ ${ShriradhakrishnaUI.esc(t('slide.moveUp'))}</button>
+        <button type="button" class="tool-btn" id="sl-down-btn">↓ ${ShriradhakrishnaUI.esc(t('slide.moveDown'))}</button>
+        <button type="button" class="tool-btn" id="sl-del-btn">✕ ${ShriradhakrishnaUI.esc(t('common.delete'))}</button>
         <div class="tool-sep"></div>
-        <label class="muted" style="font-size:0.8rem;">${ShriUI.esc(t('slide.layout'))}:</label>
+        <label class="muted" style="font-size:0.8rem;">${ShriradhakrishnaUI.esc(t('slide.layout'))}:</label>
         <select id="sl-layout-sel" class="select select-inline" style="padding:0.24rem 0.45rem;font-size:0.82rem;">
-          <option value="title" ${sl.layout === 'title' ? 'selected' : ''}>${ShriUI.esc(t('slide.layoutTitle'))}</option>
-          <option value="bullets" ${sl.layout === 'bullets' ? 'selected' : ''}>${ShriUI.esc(t('slide.layoutBullets'))}</option>
-          <option value="two-col" ${sl.layout === 'two-col' ? 'selected' : ''}>${ShriUI.esc(t('slide.layoutTwoCol'))}</option>
-          <option value="quote" ${sl.layout === 'quote' ? 'selected' : ''}>${ShriUI.esc(t('slide.layoutQuote'))}</option>
-          <option value="image" ${sl.layout === 'image' ? 'selected' : ''}>${ShriUI.esc(t('slide.layoutImage'))}</option>
+          <option value="title" ${sl.layout === 'title' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.layoutTitle'))}</option>
+          <option value="bullets" ${sl.layout === 'bullets' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.layoutBullets'))}</option>
+          <option value="two-col" ${sl.layout === 'two-col' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.layoutTwoCol'))}</option>
+          <option value="quote" ${sl.layout === 'quote' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.layoutQuote'))}</option>
+          <option value="image" ${sl.layout === 'image' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.layoutImage'))}</option>
         </select>
-        <label class="muted" style="font-size:0.8rem;">${ShriUI.esc(t('slide.theme'))}:</label>
+        <label class="muted" style="font-size:0.8rem;">${ShriradhakrishnaUI.esc(t('slide.theme'))}:</label>
         <select id="sl-theme-sel" class="select select-inline" style="padding:0.24rem 0.45rem;font-size:0.82rem;">
-          <option value="saffron" ${theme === 'saffron' ? 'selected' : ''}>${ShriUI.esc(t('slide.themeSaffron'))}</option>
-          <option value="slate" ${theme === 'slate' ? 'selected' : ''}>${ShriUI.esc(t('slide.themeSlate'))}</option>
-          <option value="dark" ${theme === 'dark' ? 'selected' : ''}>${ShriUI.esc(t('slide.themeDark'))}</option>
+          <option value="saffron" ${theme === 'saffron' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.themeSaffron'))}</option>
+          <option value="slate" ${theme === 'slate' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.themeSlate'))}</option>
+          <option value="dark" ${theme === 'dark' ? 'selected' : ''}>${ShriradhakrishnaUI.esc(t('slide.themeDark'))}</option>
         </select>
       </div>
 
@@ -112,8 +112,8 @@ window.ShriSlides = (function () {
         <div class="slide-rail">
           ${slides.map((s, i) => `
             <div class="slide-thumb ${i === activeIdx ? 'active' : ''}" data-sl-idx="${i}">
-              <div class="muted" style="font-size:0.7rem;">#${i + 1} · ${ShriUI.esc(s.layout)}</div>
-              <div class="slide-thumb-title">${ShriUI.esc(s.title || t('common.untitled'))}</div>
+              <div class="muted" style="font-size:0.7rem;">#${i + 1} · ${ShriradhakrishnaUI.esc(s.layout)}</div>
+              <div class="slide-thumb-title">${ShriradhakrishnaUI.esc(s.title || t('common.untitled'))}</div>
             </div>
           `).join('')}
         </div>
@@ -124,27 +124,27 @@ window.ShriSlides = (function () {
           <div class="card mt-1">
             <div class="grid-2">
               <div>
-                <label class="field-label">${ShriUI.esc(t('slide.slideTitle'))}</label>
-                <input type="text" id="sl-title-inp" class="input" value="${ShriUI.esc(sl.title)}" />
+                <label class="field-label">${ShriradhakrishnaUI.esc(t('slide.slideTitle'))}</label>
+                <input type="text" id="sl-title-inp" class="input" value="${ShriradhakrishnaUI.esc(sl.title)}" />
               </div>
               <div>
-                <label class="field-label">${ShriUI.esc(t('slide.slideSubtitle'))}</label>
-                <input type="text" id="sl-sub-inp" class="input" value="${ShriUI.esc(sl.subtitle || '')}" />
+                <label class="field-label">${ShriradhakrishnaUI.esc(t('slide.slideSubtitle'))}</label>
+                <input type="text" id="sl-sub-inp" class="input" value="${ShriradhakrishnaUI.esc(sl.subtitle || '')}" />
               </div>
             </div>
             <div class="grid-2 mt-1">
               <div>
-                <label class="field-label">${ShriUI.esc(t('slide.slideBody'))}</label>
-                <textarea id="sl-body-inp" class="textarea" rows="3">${ShriUI.esc(sl.body || '')}</textarea>
+                <label class="field-label">${ShriradhakrishnaUI.esc(t('slide.slideBody'))}</label>
+                <textarea id="sl-body-inp" class="textarea" rows="3">${ShriradhakrishnaUI.esc(sl.body || '')}</textarea>
               </div>
               <div>
-                <label class="field-label">${sl.layout === 'two-col' ? ShriUI.esc(t('slide.slideBodyRight')) : ShriUI.esc(t('slide.speakerNotes'))}</label>
-                <textarea id="${sl.layout === 'two-col' ? 'sl-body-right-inp' : 'sl-notes-inp'}" class="textarea" rows="3">${ShriUI.esc(sl.layout === 'two-col' ? (sl.bodyRight || '') : (sl.notes || ''))}</textarea>
+                <label class="field-label">${sl.layout === 'two-col' ? ShriradhakrishnaUI.esc(t('slide.slideBodyRight')) : ShriradhakrishnaUI.esc(t('slide.speakerNotes'))}</label>
+                <textarea id="${sl.layout === 'two-col' ? 'sl-body-right-inp' : 'sl-notes-inp'}" class="textarea" rows="3">${ShriradhakrishnaUI.esc(sl.layout === 'two-col' ? (sl.bodyRight || '') : (sl.notes || ''))}</textarea>
               </div>
             </div>
             ${sl.layout === 'image' ? `
               <div class="mt-1">
-                <button type="button" class="btn btn-sm" id="sl-img-btn">${ShriUI.esc(t('slide.uploadImage'))}</button>
+                <button type="button" class="btn btn-sm" id="sl-img-btn">${ShriradhakrishnaUI.esc(t('slide.uploadImage'))}</button>
                 <input type="file" id="sl-img-inp" accept="image/*" style="display:none" />
               </div>
             ` : ''}
@@ -183,7 +183,7 @@ window.ShriSlides = (function () {
       imgBtn.addEventListener('click', () => imgInp.click());
       imgInp.addEventListener('change', async () => {
         if (!imgInp.files[0]) return;
-        sl.image = await ShriUI.readFileAsDataURL(imgInp.files[0]);
+        sl.image = await ShriradhakrishnaUI.readFileAsDataURL(imgInp.files[0]);
         render();
       });
     }
@@ -199,12 +199,12 @@ window.ShriSlides = (function () {
     document.getElementById('sl-theme-sel').addEventListener('change', (e) => { theme = e.target.value; render(); });
 
     document.getElementById('sl-add-btn').addEventListener('click', () => {
-      slides.splice(activeIdx + 1, 0, { id: ShriUI.uid('sl'), layout: 'bullets', title: `Slide ${slides.length + 1}`, subtitle: '', body: 'Point 1\nPoint 2', bodyRight: '', image: '', notes: '' });
+      slides.splice(activeIdx + 1, 0, { id: ShriradhakrishnaUI.uid('sl'), layout: 'bullets', title: `Slide ${slides.length + 1}`, subtitle: '', body: 'Point 1\nPoint 2', bodyRight: '', image: '', notes: '' });
       activeIdx++;
       render();
     });
     document.getElementById('sl-dup-btn').addEventListener('click', () => {
-      const copy = { ...slides[activeIdx], id: ShriUI.uid('sl') };
+      const copy = { ...slides[activeIdx], id: ShriradhakrishnaUI.uid('sl') };
       slides.splice(activeIdx + 1, 0, copy);
       activeIdx++;
       render();
@@ -244,17 +244,17 @@ window.ShriSlides = (function () {
 
     document.getElementById('sl-export-pptx').addEventListener('click', async () => {
       const blob = await ShriOOXML.exportPptx(slides, theme);
-      ShriUI.downloadBlob(blob, `${ShriUI.safeFilename(deckName, 'presentation')}.pptx`);
-      ShriUI.toast(t('msg.exported'), 'success');
+      ShriradhakrishnaUI.downloadBlob(blob, `${ShriradhakrishnaUI.safeFilename(deckName, 'presentation')}.pptx`);
+      ShriradhakrishnaUI.toast(t('msg.exported'), 'success');
     });
 
     document.getElementById('sl-export-pdf').addEventListener('click', () => {
       const handout = document.getElementById('sl-handout-area');
       handout.innerHTML = slides.map((s, i) => `
         <div class="slide-handout-page">
-          <div style="font-size:11px;color:#666;margin-bottom:8px;">${ShriUI.esc(deckName)} — Slide ${i + 1} / ${slides.length}</div>
+          <div style="font-size:11px;color:#666;margin-bottom:8px;">${ShriradhakrishnaUI.esc(deckName)} — Slide ${i + 1} / ${slides.length}</div>
           ${renderSlideMarkup(s, 'slate')}
-          ${s.notes ? `<p style="margin-top:10px;font-size:12px;"><strong>Notes:</strong> ${ShriUI.esc(s.notes)}</p>` : ''}
+          ${s.notes ? `<p style="margin-top:10px;font-size:12px;"><strong>Notes:</strong> ${ShriradhakrishnaUI.esc(s.notes)}</p>` : ''}
         </div>
       `).join('');
       handout.style.display = 'block';
@@ -280,8 +280,8 @@ window.ShriSlides = (function () {
           <button type="button" class="btn btn-sm" id="pres-prev">←</button>
           <span>${idx + 1} / ${slides.length}</span>
           <button type="button" class="btn btn-sm" id="pres-next">→</button>
-          <span style="opacity:0.75;">${ShriUI.esc(t('slide.swipeHint'))}</span>
-          <button type="button" class="btn btn-sm btn-danger" id="pres-exit">✕ ${ShriUI.esc(t('common.close'))}</button>
+          <span style="opacity:0.75;">${ShriradhakrishnaUI.esc(t('slide.swipeHint'))}</span>
+          <button type="button" class="btn btn-sm btn-danger" id="pres-exit">✕ ${ShriradhakrishnaUI.esc(t('common.close'))}</button>
         </div>
       `;
       overlay.querySelector('#pres-prev').onclick = () => { if (idx > 0) { idx--; draw(); } };
@@ -313,14 +313,14 @@ window.ShriSlides = (function () {
   function newDeck() {
     currentId = null;
     deckName = t('common.untitled') + ' Deck';
-    slides = [{ id: ShriUI.uid('sl'), layout: 'title', title: deckName, subtitle: '', body: '', bodyRight: '', image: '', notes: '' }];
+    slides = [{ id: ShriradhakrishnaUI.uid('sl'), layout: 'title', title: deckName, subtitle: '', body: '', bodyRight: '', image: '', notes: '' }];
     activeIdx = 0;
     render();
   }
 
   async function saveDeck() {
     const payload = { slides, theme };
-    const saved = await ShriDB.saveFile({
+    const saved = await ShriradhakrishnaDB.saveFile({
       id: currentId || undefined,
       name: deckName.trim() || t('common.untitled'),
       type: 'slide',
@@ -328,7 +328,7 @@ window.ShriSlides = (function () {
       size: JSON.stringify(payload).length,
     });
     currentId = saved.id;
-    ShriUI.toast(t('msg.saved'), 'success');
+    ShriradhakrishnaUI.toast(t('msg.saved'), 'success');
   }
 
   function loadRecord(record) {
@@ -344,15 +344,15 @@ window.ShriSlides = (function () {
 
   async function openFile(file) {
     try {
-      const parsed = await ShriOOXML.importPptx(await ShriUI.readFileAsArrayBuffer(file));
+      const parsed = await ShriOOXML.importPptx(await ShriradhakrishnaUI.readFileAsArrayBuffer(file));
       currentId = null;
-      deckName = ShriUI.baseName(file.name);
+      deckName = ShriradhakrishnaUI.baseName(file.name);
       slides = parsed;
       activeIdx = 0;
       render();
-      ShriUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
+      ShriradhakrishnaUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
     } catch (err) {
-      ShriUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
+      ShriradhakrishnaUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
     }
   }
 

@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriDB = (function () {
+window.ShriradhakrishnaDB = (function () {
   'use strict';
 
   const DB_NAME = 'SRK_Karyalaya_DB';
@@ -77,7 +77,7 @@ window.ShriDB = (function () {
   async function saveFile(file) {
     const now = Date.now();
     const record = {
-      id: file.id || ShriUI.uid('f'),
+      id: file.id || ShriradhakrishnaUI.uid('f'),
       name: file.name || 'Untitled',
       type: file.type || 'doc', // doc | sheet | slide | note | json | epub | pdf | image
       folder: file.folder || 'general',
@@ -101,7 +101,7 @@ window.ShriDB = (function () {
     if (!src) return null;
     return saveFile({
       ...src,
-      id: ShriUI.uid('f'),
+      id: ShriradhakrishnaUI.uid('f'),
       name: `${src.name} (Copy)`,
       createdAt: Date.now(),
     });
@@ -122,7 +122,7 @@ window.ShriDB = (function () {
   }
 
   async function saveFolder(name) {
-    const folder = { id: ShriUI.uid('dir'), name: name.trim(), createdAt: Date.now() };
+    const folder = { id: ShriradhakrishnaUI.uid('dir'), name: name.trim(), createdAt: Date.now() };
     await tx('folders', 'readwrite', (s) => s.put(folder));
     return folder;
   }

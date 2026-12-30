@@ -6,11 +6,11 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-/* Pure-JS PDF Toolkit (ShriPdf):
+/* Pure-JS PDF Toolkit (ShriradhakrishnaPdf):
  *  - Images -> A4 PDF 1.4 (DCTDecode JPEG embedding; PNG/WebP converted via Canvas)
  *  - PDF Merge, Split / Extract Page Ranges, and Rotate Pages (pure JS parser & object renumbering)
  */
-window.ShriPdf = (function () {
+window.ShriradhakrishnaPdf = (function () {
   'use strict';
 
   const enc = new TextEncoder();

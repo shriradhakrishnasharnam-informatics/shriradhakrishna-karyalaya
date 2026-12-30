@@ -9,7 +9,7 @@
 window.ShriDocStudio = (function () {
   'use strict';
 
-  const t = (k) => ShriI18n.t(k);
+  const t = (k) => ShriradhakrishnaI18n.t(k);
   let containerEl = null;
   let currentId = null;
   let docName = 'Untitled Document';
@@ -20,7 +20,7 @@ window.ShriDocStudio = (function () {
   const TEMPLATES = {
     academic: () => `
       <h1 style="text-align:center;">Research Paper Title / शोध-पत्र शीर्षक</h1>
-      <p style="text-align:center;"><strong>Author Name</strong> · Institution / संस्थान · ${ShriI18n.formatDate(new Date())}</p>
+      <p style="text-align:center;"><strong>Author Name</strong> · Institution / संस्थान · ${ShriradhakrishnaI18n.formatDate(new Date())}</p>
       <hr/>
       <h2>1. Abstract / सारांश</h2>
       <p>Summarize the research problem, methodology, key results, and conclusions concisely.</p>
@@ -33,7 +33,7 @@ window.ShriDocStudio = (function () {
     `,
     letter: () => `
       <p><strong>To / प्रति,</strong><br/>The Principal / Officer Name<br/>Institution / Office Address</p>
-      <p><strong>Date / दिनांक:</strong> ${ShriI18n.formatDate(new Date())}</p>
+      <p><strong>Date / दिनांक:</strong> ${ShriradhakrishnaI18n.formatDate(new Date())}</p>
       <p><strong>Subject / विषय:</strong> Application regarding ________________________</p>
       <p>Respected Sir/Madam / महोदय,</p>
       <p>With due respect, I wish to bring to your kind notice that ...</p>
@@ -42,7 +42,7 @@ window.ShriDocStudio = (function () {
     `,
     minutes: () => `
       <h1>Meeting Minutes / बैठक कार्यवृत्त</h1>
-      <p><strong>Date / दिनांक:</strong> ${ShriI18n.formatDate(new Date())} · <strong>Venue / स्थान:</strong> ____________</p>
+      <p><strong>Date / दिनांक:</strong> ${ShriradhakrishnaI18n.formatDate(new Date())} · <strong>Venue / स्थान:</strong> ____________</p>
       <h2>Agenda / कार्यसूची</h2>
       <ol><li>Opening remarks and confirmation of previous minutes</li><li>Project progress review</li><li>Action items &amp; deadlines</li></ol>
       <h2>Decisions &amp; Action Items / निर्णय एवं कार्य</h2>
@@ -68,29 +68,29 @@ window.ShriDocStudio = (function () {
     containerEl.innerHTML = `
       <div class="module-header">
         <div class="row" style="flex:1;min-width:220px;">
-          <h1>${ShriUI.esc(t('doc.title'))}</h1>
-          <input type="text" id="doc-name-input" class="input input-inline" value="${ShriUI.esc(docName)}" style="max-width:260px;font-weight:700;" />
+          <h1>${ShriradhakrishnaUI.esc(t('doc.title'))}</h1>
+          <input type="text" id="doc-name-input" class="input input-inline" value="${ShriradhakrishnaUI.esc(docName)}" style="max-width:260px;font-weight:700;" />
         </div>
         <div class="module-actions">
-          <button type="button" class="btn btn-sm" id="doc-new-btn">${ShriUI.esc(t('common.new'))}</button>
-          <button type="button" class="btn btn-primary btn-sm" id="doc-save-btn">${ShriUI.esc(t('common.save'))}</button>
-          <button type="button" class="btn btn-sm" id="doc-open-btn">${ShriUI.esc(t('doc.importFile'))}</button>
+          <button type="button" class="btn btn-sm" id="doc-new-btn">${ShriradhakrishnaUI.esc(t('common.new'))}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="doc-save-btn">${ShriradhakrishnaUI.esc(t('common.save'))}</button>
+          <button type="button" class="btn btn-sm" id="doc-open-btn">${ShriradhakrishnaUI.esc(t('doc.importFile'))}</button>
           <input type="file" id="doc-file-input" accept=".docx,.odt,.html,.htm,.md,.txt" style="display:none" />
           <select id="doc-export-sel" class="select select-inline" aria-label="Export">
-            <option value="">${ShriUI.esc(t('common.export'))}...</option>
+            <option value="">${ShriradhakrishnaUI.esc(t('common.export'))}...</option>
             <option value="docx">.docx (Word OOXML)</option>
             <option value="odt">.odt (LibreOffice ODF)</option>
             <option value="html">.html (Web Page)</option>
             <option value="md">.md (Markdown)</option>
             <option value="txt">.txt (Plain Text)</option>
-            <option value="pdf">${ShriUI.esc(t('doc.exportPdf'))}</option>
+            <option value="pdf">${ShriradhakrishnaUI.esc(t('doc.exportPdf'))}</option>
           </select>
         </div>
       </div>
 
       <div class="toolbar">
         <select id="doc-block-sel" class="select select-inline" style="padding:0.25rem 0.4rem;font-size:0.82rem;">
-          <option value="P">${ShriUI.esc(t('doc.heading'))}</option>
+          <option value="P">${ShriradhakrishnaUI.esc(t('doc.heading'))}</option>
           <option value="H1">H1</option>
           <option value="H2">H2</option>
           <option value="H3">H3</option>
@@ -111,28 +111,28 @@ window.ShriDocStudio = (function () {
         <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Bullets">•≡</button>
         <button type="button" class="tool-btn" data-cmd="insertOrderedList" title="Numbers">1≡</button>
         <button type="button" class="tool-btn" data-cmd="insertHorizontalRule" title="Rule">—</button>
-        <button type="button" class="tool-btn" id="doc-insert-table">${ShriUI.esc(t('doc.insertTable'))}</button>
-        <button type="button" class="tool-btn" id="doc-insert-img">${ShriUI.esc(t('doc.insertImage'))}</button>
+        <button type="button" class="tool-btn" id="doc-insert-table">${ShriradhakrishnaUI.esc(t('doc.insertTable'))}</button>
+        <button type="button" class="tool-btn" id="doc-insert-img">${ShriradhakrishnaUI.esc(t('doc.insertImage'))}</button>
         <input type="file" id="doc-img-input" accept="image/*" style="display:none" />
         <div class="tool-sep"></div>
         <button type="button" class="tool-btn" data-cmd="undo" title="Undo">↶</button>
         <button type="button" class="tool-btn" data-cmd="redo" title="Redo">↷</button>
-        <button type="button" class="tool-btn ${findVisible ? 'active' : ''}" id="doc-find-toggle">${ShriUI.esc(t('doc.findReplace'))}</button>
-        <button type="button" class="tool-btn ${pageView ? 'active' : ''}" id="doc-a4-toggle">${ShriUI.esc(t('doc.pageView'))}</button>
+        <button type="button" class="tool-btn ${findVisible ? 'active' : ''}" id="doc-find-toggle">${ShriradhakrishnaUI.esc(t('doc.findReplace'))}</button>
+        <button type="button" class="tool-btn ${pageView ? 'active' : ''}" id="doc-a4-toggle">${ShriradhakrishnaUI.esc(t('doc.pageView'))}</button>
         <select id="doc-tpl-sel" class="select select-inline" style="padding:0.25rem 0.4rem;font-size:0.82rem;">
-          <option value="">${ShriUI.esc(t('doc.templates'))}...</option>
-          <option value="academic">${ShriUI.esc(t('doc.tplAcademic'))}</option>
-          <option value="letter">${ShriUI.esc(t('doc.tplLetter'))}</option>
-          <option value="minutes">${ShriUI.esc(t('doc.tplMinutes'))}</option>
-          <option value="resume">${ShriUI.esc(t('doc.tplResume'))}</option>
+          <option value="">${ShriradhakrishnaUI.esc(t('doc.templates'))}...</option>
+          <option value="academic">${ShriradhakrishnaUI.esc(t('doc.tplAcademic'))}</option>
+          <option value="letter">${ShriradhakrishnaUI.esc(t('doc.tplLetter'))}</option>
+          <option value="minutes">${ShriradhakrishnaUI.esc(t('doc.tplMinutes'))}</option>
+          <option value="resume">${ShriradhakrishnaUI.esc(t('doc.tplResume'))}</option>
         </select>
       </div>
 
       ${findVisible ? `
         <div class="find-bar">
-          <input type="text" id="doc-find-input" class="input input-inline" placeholder="${ShriUI.esc(t('doc.findPlaceholder'))}" />
-          <input type="text" id="doc-replace-input" class="input input-inline" placeholder="${ShriUI.esc(t('doc.replacePlaceholder'))}" />
-          <button type="button" class="btn btn-sm btn-primary" id="doc-replace-all">${ShriUI.esc(t('doc.replaceAll'))}</button>
+          <input type="text" id="doc-find-input" class="input input-inline" placeholder="${ShriradhakrishnaUI.esc(t('doc.findPlaceholder'))}" />
+          <input type="text" id="doc-replace-input" class="input input-inline" placeholder="${ShriradhakrishnaUI.esc(t('doc.replacePlaceholder'))}" />
+          <button type="button" class="btn btn-sm btn-primary" id="doc-replace-all">${ShriradhakrishnaUI.esc(t('doc.replaceAll'))}</button>
         </div>
       ` : ''}
 
@@ -154,7 +154,7 @@ window.ShriDocStudio = (function () {
     const ed = document.getElementById('doc-editor');
     const stEl = document.getElementById('doc-stats');
     if (!ed || !stEl) return;
-    const st = ShriUI.countTextStats(ed.innerText || '');
+    const st = ShriradhakrishnaUI.countTextStats(ed.innerText || '');
     stEl.textContent = `${st.words} ${t('common.words')} · ${st.chars} ${t('common.chars')} · ${st.paragraphs} ${t('common.paragraphs')} · ~${st.minutes} ${t('common.minRead')}`;
   }
 
@@ -195,9 +195,9 @@ window.ShriDocStudio = (function () {
     imgInput.addEventListener('change', async () => {
       const f = imgInput.files[0];
       if (!f) return;
-      const dataUrl = await ShriUI.readFileAsDataURL(f);
+      const dataUrl = await ShriradhakrishnaUI.readFileAsDataURL(f);
       editor.focus();
-      document.execCommand('insertHTML', false, `<img src="${dataUrl}" alt="${ShriUI.esc(f.name)}" />`);
+      document.execCommand('insertHTML', false, `<img src="${dataUrl}" alt="${ShriradhakrishnaUI.esc(f.name)}" />`);
       editorHtml = editor.innerHTML;
       imgInput.value = '';
     });
@@ -227,7 +227,7 @@ window.ShriDocStudio = (function () {
         }
         editorHtml = editor.innerHTML;
         updateStats();
-        ShriUI.toast(`${count} replaced`, 'info');
+        ShriradhakrishnaUI.toast(`${count} replaced`, 'info');
       });
     }
 
@@ -262,30 +262,30 @@ window.ShriDocStudio = (function () {
       e.target.value = '';
       if (!fmt) return;
       editorHtml = editor.innerHTML;
-      const fname = ShriUI.safeFilename(docName, 'document');
+      const fname = ShriradhakrishnaUI.safeFilename(docName, 'document');
       try {
         if (fmt === 'docx') {
           const blob = await ShriOOXML.exportDocx(editorHtml, docName);
-          ShriUI.downloadBlob(blob, `${fname}.docx`);
+          ShriradhakrishnaUI.downloadBlob(blob, `${fname}.docx`);
         } else if (fmt === 'odt') {
           const blob = await ShriOOXML.exportOdt(editorHtml, docName);
-          ShriUI.downloadBlob(blob, `${fname}.odt`);
+          ShriradhakrishnaUI.downloadBlob(blob, `${fname}.odt`);
         } else if (fmt === 'html') {
-          const full = `<!DOCTYPE html><html lang="${ShriI18n.getLang()}"><head><meta charset="UTF-8"><title>${ShriUI.esc(docName)}</title><style>body{font-family:'Noto Serif Devanagari',serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.8;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px 10px;}blockquote{border-left:4px solid #D84315;padding-left:1rem;color:#555;}</style></head><body>${editorHtml}</body></html>`;
-          ShriUI.downloadText(full, `${fname}.html`, 'text/html;charset=utf-8');
+          const full = `<!DOCTYPE html><html lang="${ShriradhakrishnaI18n.getLang()}"><head><meta charset="UTF-8"><title>${ShriradhakrishnaUI.esc(docName)}</title><style>body{font-family:'Noto Serif Devanagari',serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.8;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px 10px;}blockquote{border-left:4px solid #D84315;padding-left:1rem;color:#555;}</style></head><body>${editorHtml}</body></html>`;
+          ShriradhakrishnaUI.downloadText(full, `${fname}.html`, 'text/html;charset=utf-8');
         } else if (fmt === 'md') {
-          ShriUI.downloadText(ShriUI.htmlToMarkdown(editorHtml), `${fname}.md`, 'text/markdown;charset=utf-8');
+          ShriradhakrishnaUI.downloadText(ShriradhakrishnaUI.htmlToMarkdown(editorHtml), `${fname}.md`, 'text/markdown;charset=utf-8');
         } else if (fmt === 'txt') {
-          ShriUI.downloadText(editor.innerText || '', `${fname}.txt`);
+          ShriradhakrishnaUI.downloadText(editor.innerText || '', `${fname}.txt`);
         } else if (fmt === 'pdf') {
           containerEl.classList.add('print-target');
           window.print();
           setTimeout(() => containerEl.classList.remove('print-target'), 500);
           return;
         }
-        ShriUI.toast(t('msg.exported'), 'success');
+        ShriradhakrishnaUI.toast(t('msg.exported'), 'success');
       } catch (err) {
-        ShriUI.toast(err.message, 'error');
+        ShriradhakrishnaUI.toast(err.message, 'error');
       }
     });
   }
@@ -302,7 +302,7 @@ window.ShriDocStudio = (function () {
   async function saveDoc() {
     const ed = document.getElementById('doc-editor');
     if (ed) editorHtml = ed.innerHTML;
-    const saved = await ShriDB.saveFile({
+    const saved = await ShriradhakrishnaDB.saveFile({
       id: currentId || undefined,
       name: docName.trim() || t('common.untitled'),
       type: 'doc',
@@ -310,32 +310,32 @@ window.ShriDocStudio = (function () {
       size: new TextEncoder().encode(editorHtml).length,
     });
     currentId = saved.id;
-    ShriUI.toast(t('msg.saved'), 'success');
+    ShriradhakrishnaUI.toast(t('msg.saved'), 'success');
   }
 
   function loadRecord(record) {
     currentId = record.id;
     docName = record.name;
-    editorHtml = ShriUI.sanitizeHtml(record.content || '');
+    editorHtml = ShriradhakrishnaUI.sanitizeHtml(record.content || '');
     render();
   }
 
   async function openFile(file) {
-    const ext = ShriUI.getExt(file.name);
+    const ext = ShriradhakrishnaUI.getExt(file.name);
     try {
       let html = '';
-      if (ext === 'docx') html = await ShriOOXML.importDocx(await ShriUI.readFileAsArrayBuffer(file));
-      else if (ext === 'odt') html = await ShriOOXML.importOdt(await ShriUI.readFileAsArrayBuffer(file));
-      else if (ext === 'html' || ext === 'htm') html = ShriUI.sanitizeHtml(await ShriUI.readFileAsText(file));
-      else if (ext === 'md' || ext === 'markdown') html = ShriUI.markdownToHtml(await ShriUI.readFileAsText(file));
-      else html = (await ShriUI.readFileAsText(file)).split('\n').map((l) => `<p>${ShriUI.esc(l)}</p>`).join('');
+      if (ext === 'docx') html = await ShriOOXML.importDocx(await ShriradhakrishnaUI.readFileAsArrayBuffer(file));
+      else if (ext === 'odt') html = await ShriOOXML.importOdt(await ShriradhakrishnaUI.readFileAsArrayBuffer(file));
+      else if (ext === 'html' || ext === 'htm') html = ShriradhakrishnaUI.sanitizeHtml(await ShriradhakrishnaUI.readFileAsText(file));
+      else if (ext === 'md' || ext === 'markdown') html = ShriradhakrishnaUI.markdownToHtml(await ShriradhakrishnaUI.readFileAsText(file));
+      else html = (await ShriradhakrishnaUI.readFileAsText(file)).split('\n').map((l) => `<p>${ShriradhakrishnaUI.esc(l)}</p>`).join('');
       currentId = null;
-      docName = ShriUI.baseName(file.name);
+      docName = ShriradhakrishnaUI.baseName(file.name);
       editorHtml = html || '<p></p>';
       render();
-      ShriUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
+      ShriradhakrishnaUI.toast(`${t('msg.imported')}: ${file.name}`, 'success');
     } catch (err) {
-      ShriUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
+      ShriradhakrishnaUI.toast(`${t('msg.invalidFile')}: ${err.message}`, 'error');
     }
   }
 

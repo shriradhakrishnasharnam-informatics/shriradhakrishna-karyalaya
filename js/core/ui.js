@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriUI = (function () {
+window.ShriradhakrishnaUI = (function () {
   'use strict';
 
   function esc(str) {
@@ -113,7 +113,7 @@ window.ShriUI = (function () {
   }
 
   function copyText(text, successMsg) {
-    const msg = successMsg || (window.ShriI18n ? ShriI18n.t('msg.copied') : 'Copied');
+    const msg = successMsg || (window.ShriradhakrishnaI18n ? ShriradhakrishnaI18n.t('msg.copied') : 'Copied');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(
         () => toast(msg, 'success'),
@@ -134,7 +134,7 @@ window.ShriUI = (function () {
       document.execCommand('copy');
       toast(msg, 'success');
     } catch (_) {
-      toast(window.ShriI18n ? ShriI18n.t('msg.copyFail') : 'Copy failed', 'error');
+      toast(window.ShriradhakrishnaI18n ? ShriradhakrishnaI18n.t('msg.copyFail') : 'Copy failed', 'error');
     }
     ta.remove();
   }
@@ -142,7 +142,7 @@ window.ShriUI = (function () {
   let modalBackdrop = null;
   function showModal({ title, bodyHtml, bodyNode, confirmText, cancelText, onConfirm, danger = false, hideCancel = false, wide = false }) {
     closeModal();
-    const t = window.ShriI18n ? ShriI18n.t : (k) => k;
+    const t = window.ShriradhakrishnaI18n ? ShriradhakrishnaI18n.t : (k) => k;
     modalBackdrop = document.createElement('div');
     modalBackdrop.className = 'modal-backdrop';
     modalBackdrop.innerHTML = `

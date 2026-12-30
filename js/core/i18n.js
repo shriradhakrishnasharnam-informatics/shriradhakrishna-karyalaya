@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriI18n = (function () {
+window.ShriradhakrishnaI18n = (function () {
   'use strict';
 
   const STRINGS = {
